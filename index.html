@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Atölyesi</title>
+<meta name="claude:search" content="Lise öğrencileri için mobil uyumlu Python öğrenme uygulaması. Kantin, market, fatura, trafik ve tasarruf gibi gerçek yaşam problemlerini 6 bölüm ve 30 aşamada kolaydan zora kod yazarak çözer; ipucu alır, kodu doğru olunca sağda kodun görselini görür. Kod editörü, tarayıcıda çalışan Python ve aşama haritası içerir.">
+<meta name="theme-color" content="#0b5d63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#14201f;--mut:#5b6866;--card:#f3f6f5;--line:#d9e1df;--brand:#0b5d63;--brand2:#0e7a82;--onb:#ffffff;--acc:#ff5a36;--sun:#ffc83d;--ok:#1f8a4c;--okbg:#e4f5ea;--bad:#c22f12;--badbg:#fdebe6;--code:#14201f;--codeink:#e8efe9;--shadow:0 6px 24px rgba(10,40,40,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1716;--ink:#e8efed;--mut:#9fb0ad;--card:#18232200;--card:#182322;--line:#2a3937;--brand:#0f6d74;--brand2:#14919a;--onb:#ffffff;--ok:#4cc27c;--okbg:#133022;--bad:#ff7b5c;--badbg:#3a1a12;--code:#0a0f0e;--shadow:0 6px 24px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1716;--ink:#e8efed;--mut:#9fb0ad;--card:#182322;--line:#2a3937;--brand:#0f6d74;--brand2:#14919a;--onb:#ffffff;--ok:#4cc27c;--okbg:#133022;--bad:#ff7b5c;--badbg:#3a1a12;--code:#0a0f0e;--shadow:0 6px 24px rgba(0,0,0,.4)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:.92em;overflow-wrap:anywhere}
+.hidden{display:none!important}
+h1,h2,h3{line-height:1.12;margin:0}
+a{color:var(--brand2)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* Üst bar */
+.top{position:sticky;top:0;z-index:30;background:var(--brand);color:var(--onb);display:flex;align-items:center;gap:10px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top))}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex:none}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:99px;padding:5px 12px;font-size:14px;white-space:nowrap}
+.tbtn{background:rgba(255,255,255,.14);border:0;border-radius:10px;color:#fff;min-height:40px;padding:0 12px;font-size:14px}
+.tbtn:hover{background:rgba(255,255,255,.24)}
+
+/* Giriş */
+.hero{background:var(--brand);color:#fff;padding:22px 16px 30px}
+.hero-in{max-width:1100px;margin:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:800;letter-spacing:-.5px}
+.hero p{font-size:17px;opacity:.92;max-width:34em}
+.hero-art svg{width:100%;height:auto;display:block}
+.form{background:var(--bg);color:var(--ink);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-top:16px;display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.form input[type=text]{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg)}
+.form input[type=text]:focus{border-color:var(--brand2);outline:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.consent{display:flex!important;grid-template-columns:none!important;gap:10px!important;align-items:flex-start;font-size:14px;color:var(--ink)!important}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;font-weight:700;font-size:16px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.br{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn svg{width:20px;height:20px}
+.err-msg{color:var(--bad);font-size:14px;min-height:1em}
+.feat{max-width:1100px;margin:auto;padding:24px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.feat div{background:var(--card);border-radius:14px;padding:14px 16px}
+.feat b{display:block;font-size:17px;margin-bottom:2px}
+.feat span{color:var(--mut);font-size:15px}
+
+/* Harita */
+.mapband{background:var(--brand);color:#fff;padding:18px 16px 22px}
+.mapband-in{max-width:1100px;margin:auto}
+.mapband h1{font-size:clamp(26px,5vw,40px);font-weight:800}
+.prog{height:14px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:12px}
+.prog i{display:block;height:100%;background:var(--sun);border-radius:99px;transition:width .5s}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.py-status{font-size:14px;opacity:.95;margin-top:8px}
+.sections{max-width:1100px;margin:auto;padding:8px 16px 40px}
+.sec{margin-top:22px}
+.sec-h{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.sec-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;color:#fff}
+.sec-ic svg{width:28px;height:28px}
+.sec-h h2{font-size:21px}
+.sec-h p{margin:0;color:var(--mut);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tags span{font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-family:"JetBrains Mono",monospace}
+.stages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:10px}
+.st{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;min-height:96px;display:grid;gap:4px;align-content:start;position:relative}
+.st .n{font-weight:800;font-size:13px;color:var(--mut)}
+.st .t{font-weight:700;font-size:16px;line-height:1.25}
+.st .s{display:flex;gap:2px;margin-top:4px}
+.st .s svg{width:18px;height:18px}
+.st.open{border-color:var(--brand2)}
+.st.open .n{color:var(--brand2)}
+.st.done{background:var(--okbg);border-color:var(--ok)}
+.st.locked{opacity:.55;cursor:not-allowed}
+.st .lk{position:absolute;right:10px;top:10px;width:18px;height:18px;color:var(--mut)}
+.lvl{font-size:12px;border-radius:99px;padding:1px 8px;justify-self:start;font-weight:700}
+.lvl.k{background:#e1f3e6;color:#17683a}.lvl.o{background:#fff2cf;color:#7a5600}.lvl.z{background:#ffe1d8;color:#9c2a0e}
+
+/* Aşama ekranı */
+.stagebar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:56px;z-index:20}
+.stagebar h1{font-size:19px;font-weight:800}
+.stagebar .meta{font-size:13px;color:var(--mut)}
+.stagebar .sp{flex:1}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.iconbtn svg{width:22px;height:22px}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px;padding:14px;max-width:1500px;margin:auto;align-items:start}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:14px}
+.gorev .story{background:var(--card);border-radius:12px;padding:12px;font-size:15px}
+.gorev h3{font-size:16px;margin:14px 0 6px}
+.gorev .task{font-size:16px}
+.gorev .task p{margin:.4em 0}
+.gorev ul{padding-left:20px;margin:.3em 0}
+.expect{background:var(--code);color:var(--codeink);border-radius:12px;padding:10px 12px;font:14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.expect .in{color:#ffd166}
+.learn{border-left:4px solid var(--sun);background:var(--card);border-radius:0 12px 12px 0;padding:10px 12px;font-size:15px;margin-top:12px}
+.learn pre{background:var(--code);color:var(--codeink);border-radius:8px;padding:8px 10px;margin:6px 0 0;font:13px/1.5 "JetBrains Mono",monospace;overflow-x:auto}
+.hints{display:grid;gap:8px;margin-top:12px}
+.hint{background:#fff7dd;color:#3d2f00;border-radius:12px;padding:10px 12px;font-size:15px;border:1px solid #f1dc93}
+.hint b{display:block;font-size:13px}
+.hint pre{background:#fffbe9;border-radius:8px;padding:6px 8px;margin:6px 0 0;font:13px/1.5 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre}
+
+/* Editör */
+.keys{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.keys button{flex:none;min-width:44px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font:600 15px "JetBrains Mono",monospace;padding:0 10px}
+.keys button.w{font-family:Lexend,sans-serif;font-size:13px}
+.ed{position:relative;display:flex;background:var(--code);border-radius:14px;overflow:hidden;min-height:180px;border:2px solid transparent}
+.ed.focus{border-color:var(--brand2)}
+.gut{flex:none;padding:12px 6px 12px 10px;text-align:right;color:#62807b;font:15px/1.6 "JetBrains Mono",monospace;user-select:none;-webkit-user-select:none;background:rgba(255,255,255,.03);min-width:38px}
+.gut div.bad{color:#fff;background:var(--bad);border-radius:4px;padding:0 3px}
+.edin{position:relative;flex:1;overflow:hidden}
+.edin pre,.edin textarea{margin:0;padding:12px;font:15px/1.6 "JetBrains Mono",ui-monospace,monospace;white-space:pre;tab-size:4;-moz-tab-size:4;letter-spacing:0;word-spacing:0;border:0}
+.edin pre{position:absolute;left:0;top:0;pointer-events:none;color:var(--codeink);min-width:100%}
+.edin textarea{position:relative;display:block;width:100%;min-height:180px;resize:none;background:transparent;color:transparent;caret-color:#ffd166;outline:none;overflow-x:auto;overflow-y:hidden;font-size:16px;font-size:15px}
+.edin textarea::selection{background:rgba(255,209,102,.35);color:transparent}
+.k-kw{color:#ff8f70;font-weight:700}.k-bi{color:#7fd1ff}.k-st{color:#b7e07a}.k-nu{color:#ffd166}.k-co{color:#7d948f;font-style:italic}.k-fn{color:#c3a6ff}
+.inbox{margin-top:10px}
+.inbox label{font-size:14px;color:var(--mut);display:block;margin-bottom:4px}
+.inbox textarea{width:100%;min-height:64px;border:2px solid var(--line);border-radius:12px;padding:8px 10px;font:15px/1.5 "JetBrains Mono",monospace;background:var(--bg);resize:vertical;font-size:16px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:8px;margin-top:10px}
+.acts .btn{white-space:nowrap}
+.acts .btn{padding:0 8px;font-size:15px}
+.cons{margin-top:10px;background:var(--code);color:var(--codeink);border-radius:12px;padding:10px 12px;font:14px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:56px;max-height:260px;overflow:auto}
+.cons .in{color:#ffd166}
+.cons .er{color:#ff9b85}
+.cons .dim{color:#7d948f}
+.fb{margin-top:10px;border-radius:12px;padding:12px;font-size:15px}
+.fb.bad{background:var(--badbg);color:var(--ink);border:1px solid var(--bad)}
+.fb.ok{background:var(--okbg);border:1px solid var(--ok)}
+.fb.info{background:var(--card);border:1px solid var(--line)}
+.fb h4{margin:0 0 6px;font-size:16px}
+.fb .why{margin:6px 0 0}
+.diff{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.diff div{background:var(--code);color:var(--codeink);border-radius:10px;padding:8px;font:13px/1.5 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff b{display:block;font:700 12px Lexend,sans-serif;color:#9fb0ad;margin-bottom:4px}
+.diff mark{background:#7a2a18;color:#fff;border-radius:3px}
+
+/* Görsel paneli */
+.gorsel{position:sticky;top:120px}
+.gorsel h2{font-size:18px;margin-bottom:8px}
+.vizwrap svg{width:100%;height:auto;display:block;border-radius:12px}
+.vizph{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;color:var(--mut)}
+.vizph svg{width:64px;height:64px;opacity:.6}
+.won{display:flex;align-items:center;gap:10px;margin:10px 0}
+.won .s svg{width:26px;height:26px}
+.vizexp{font-size:15px;background:var(--card);border-radius:12px;padding:10px 12px;margin-top:10px}
+.vizexp b{display:block}
+.nextrow{display:grid;gap:8px;margin-top:12px}
+.drawer-x{display:none}
+.vtab{display:none}
+
+/* Tablet: 2 sütun (görsel sağda) */
+@media (max-width:1099px){
+ .work{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+ .gorev{grid-column:1}.kod{grid-column:1}
+ .gorsel{grid-column:2;grid-row:1 / span 2}
+}
+/* Telefon: görsel sağdan açılan çekmece */
+@media (max-width:719px){
+ .work{grid-template-columns:minmax(0,1fr);padding:10px;gap:10px}
+ .gorsel{position:fixed;top:0;right:0;bottom:0;width:min(92vw,420px);z-index:60;border-radius:18px 0 0 18px;transform:translateX(105%);transition:transform .35s ease;overflow-y:auto;box-shadow:-8px 0 30px rgba(0,0,0,.3);padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));grid-row:auto}
+ .gorsel.show{transform:none}
+ .drawer-x{display:grid;position:absolute;right:10px;top:max(10px,env(safe-area-inset-top))}
+ .shade{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:55}
+ .vtab{display:flex;position:fixed;right:0;top:45%;z-index:50;writing-mode:vertical-rl;background:var(--acc);color:#fff;border:0;border-radius:12px 0 0 12px;padding:14px 8px;font-weight:700;font-size:14px;box-shadow:var(--shadow)}
+ .stagebar{top:56px;padding:8px 10px}
+ .stagebar h1{font-size:17px}
+ .acts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .logo span{display:none}
+ .hero-in{grid-template-columns:minmax(0,1fr)}
+ .hero-art{order:-1;max-width:420px}
+ .gut,.edin pre,.edin textarea{font-size:14px}
+ .edin textarea{font-size:16px;font-size:14px}
+}
+@media (min-width:720px){.shade{display:none}}
+
+/* Modal */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px}
+.modal>div{background:var(--bg);border-radius:18px;padding:18px;max-width:480px;width:100%;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.modal h3{font-size:20px;margin-bottom:8px}
+.modal textarea{width:100%;min-height:140px;font:12px/1.4 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--card)}
+.modal .acts2{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:90;font-size:15px;max-width:90vw;box-shadow:var(--shadow)}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp 1s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .5s ease both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ffc83d"/><path d="M9 11l-4 5 4 5M23 11l4 5-4 5M18 8l-4 16" stroke="#0b5d63" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Python Atölyesi</span></div>
+ <div class="sp"></div>
+ <span class="chip hidden" id="pyChip"><span class="spin"></span> Python yükleniyor</span>
+ <span class="chip hidden" id="userChip"></span>
+ <button class="tbtn hidden" id="menuBtn" aria-label="Menü">Menü</button>
+</header>
+
+<!-- GİRİŞ -->
+<main id="scrGiris" class="hidden">
+ <section class="hero"><div class="hero-in">
+  <div>
+   <h1>Kod yaz, gerçek hayattaki sorunları çöz.</h1>
+   <p>Okul kantini, market alışverişi, elektrik faturası, trafik lambası, kumbara... 6 bölümde 30 aşamalık gerçek yaşam problemlerini Python ile çözeceksin. Kodun doğru olduğunda yaptığın şeyin görselini göreceksin.</p>
+   <form class="form" id="loginForm" novalidate>
+    <label>Adın veya rumuzun<input type="text" id="fAd" maxlength="30" autocomplete="off" placeholder="Örnek: Deniz"></label>
+    <div class="row2">
+     <label>Katılımcı kodu<input type="text" id="fKod" maxlength="20" autocomplete="off" autocapitalize="characters" placeholder="Örnek: 10A-07"></label>
+     <label>Sınıf / Şube<input type="text" id="fSinif" maxlength="10" autocomplete="off" autocapitalize="characters" placeholder="Örnek: 10-A"></label>
+    </div>
+    <label class="consent"><input type="checkbox" id="fOnay"> <span>Bu uygulamadaki çalışmalarımın (denemeler, ipucu kullanımı, süreler ve yazdığım kodlar) öğretmenim tarafından araştırma amacıyla, kimliğim gizli tutularak kaydedilmesini kabul ediyorum.</span></label>
+    <div class="err-msg" id="fErr"></div>
+    <button class="btn pri" type="submit">Atölyeye başla</button>
+   </form>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+   <svg viewBox="0 0 420 330">
+    <rect x="20" y="22" width="240" height="290" rx="26" fill="#0a3e42"/>
+    <rect x="34" y="44" width="212" height="250" rx="14" fill="#14201f"/>
+    <g font-family="JetBrains Mono,monospace" font-size="12.5">
+     <text x="48" y="74" fill="#ff8f70">fiyat</text><text x="92" y="74" fill="#e8efe9">= </text><text x="108" y="74" fill="#ffd166">25</text>
+     <text x="48" y="98" fill="#ff8f70">adet</text><text x="84" y="98" fill="#e8efe9">= </text><text x="100" y="98" fill="#7fd1ff">int</text><text x="124" y="98" fill="#e8efe9">(</text><text x="132" y="98" fill="#7fd1ff">input</text><text x="170" y="98" fill="#e8efe9">())</text>
+     <text x="48" y="122" fill="#e8efe9">toplam = fiyat * adet</text>
+     <text x="48" y="146" fill="#ff8f70" font-weight="700">if</text><text x="68" y="146" fill="#e8efe9">toplam &gt;= </text><text x="150" y="146" fill="#ffd166">100</text><text x="174" y="146" fill="#e8efe9">:</text>
+     <text x="64" y="170" fill="#e8efe9">toplam *= </text><text x="140" y="170" fill="#ffd166">0.9</text>
+     <text x="48" y="194" fill="#7fd1ff">print</text><text x="86" y="194" fill="#e8efe9">(</text><text x="94" y="194" fill="#b7e07a">"Toplam:"</text><text x="160" y="194" fill="#e8efe9">, toplam)</text>
+    </g>
+    <rect x="48" y="226" width="184" height="46" rx="12" fill="#ff5a36"/>
+    <text x="140" y="255" text-anchor="middle" fill="#fff" font-family="Lexend,sans-serif" font-weight="700" font-size="16">Kontrol et</text>
+    <path d="M262 160 C 290 150, 300 150, 318 152" stroke="#ffc83d" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M308 142 l12 10 -12 10" stroke="#ffc83d" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(300 60)">
+     <rect x="0" y="0" width="112" height="196" rx="8" fill="#fff"/>
+     <path d="M0 196 l14 10 14-10 14 10 14-10 14 10 14-10 14 10 14-10 V196z" fill="#fff"/>
+     <text x="56" y="28" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="13" fill="#14201f">KANTİN FİŞİ</text>
+     <g font-family="JetBrains Mono,monospace" font-size="11" fill="#14201f">
+      <text x="10" y="56">Tost x4</text><text x="102" y="56" text-anchor="end">100</text>
+      <text x="10" y="76">İndirim</text><text x="102" y="76" text-anchor="end">-10</text>
+      <line x1="10" x2="102" y1="90" y2="90" stroke="#14201f" stroke-dasharray="3 3"/>
+      <text x="10" y="110" font-weight="700">TOPLAM</text><text x="102" y="110" text-anchor="end" font-weight="700">90</text>
+     </g>
+     <circle cx="56" cy="150" r="22" fill="#1f8a4c"/><path d="M45 150l8 8 14-16" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+   </svg>
+  </div>
+ </div></section>
+ <section class="feat">
+  <div><b>30 aşama, 6 bölüm</b><span>Değişkenlerden fonksiyonlara, kolaydan zora sıralanmış görevler.</span></div>
+  <div><b>Gerçek Python</b><span>Kodun telefonunda, tarayıcının içinde gerçek Python ile çalışır.</span></div>
+  <div><b>Kademeli ipuçları</b><span>Takılınca önce fikir, sonra yapı, en son kod parçası.</span></div>
+  <div><b>Kodunun görseli</b><span>Doğru çözdüğünde ekranın sağında kodun ne yaptığını görürsün.</span></div>
+ </section>
+</main>
+
+<!-- HARİTA -->
+<main id="scrHarita" class="hidden">
+ <section class="mapband"><div class="mapband-in">
+  <h1 id="mapHello">Merhaba!</h1>
+  <div class="prog" aria-hidden="true"><i id="mapProg" style="width:0"></i></div>
+  <div class="stats" id="mapStats"></div>
+  <div class="py-status" id="mapPy"></div>
+ </div></section>
+ <div class="sections" id="sections"></div>
+</main>
+
+<!-- AŞAMA -->
+<main id="scrAsama" class="hidden">
+ <div class="stagebar">
+  <button class="iconbtn" id="backBtn" aria-label="Haritaya dön"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div><div class="meta" id="stMeta"></div><h1 id="stTitle"></h1></div>
+  <div class="sp"></div>
+  <button class="iconbtn" id="prevBtn" aria-label="Önceki aşama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></button>
+  <button class="iconbtn" id="nextBtn" aria-label="Sonraki aşama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 6l6 6-6 6"/></svg></button>
+ </div>
+ <div class="work">
+  <section class="panel gorev" id="gorev">
+   <div class="story" id="stStory"></div>
+   <h3>Görevin</h3>
+   <div class="task" id="stTask"></div>
+   <h3 id="expH">Beklenen çıktı</h3>
+   <div class="expect" id="stExpect">Python hazırlanınca örnek çıktı burada görünecek.</div>
+   <div class="learn" id="stLearn"></div>
+   <div class="hints" id="stHints"></div>
+  </section>
+  <section class="panel kod">
+   <div class="keys" id="keys"></div>
+   <div class="ed" id="ed">
+    <div class="gut" id="gut" aria-hidden="true"></div>
+    <div class="edin"><pre id="hl" aria-hidden="true"></pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Python kodu"></textarea></div>
+   </div>
+   <div class="inbox" id="inbox">
+    <label for="inputs">Girdiler: <code>input()</code> her çağrıldığında sıradaki satırı okur (her satıra bir değer)</label>
+    <textarea id="inputs" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+   </div>
+   <div class="acts">
+    <button class="btn" id="runBtn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Çalıştır</button>
+    <button class="btn pri" id="checkBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Kontrol et</button>
+    <button class="btn" id="hintBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>İpucu</button>
+    <button class="btn" id="resetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v6h6"/><path d="M5.5 15A7.5 7.5 0 1 0 7 7.3L4 10"/></svg>Sıfırla</button>
+   </div>
+   <div class="cons" id="cons"><span class="dim">Çıktı burada görünecek. "Çalıştır" kodunu dener, "Kontrol et" görevi doğru yapıp yapmadığını test eder.</span></div>
+   <div id="fb"></div>
+  </section>
+  <aside class="panel gorsel" id="gorsel" aria-label="Kodunun görseli">
+   <button class="iconbtn drawer-x" id="vizClose" aria-label="Görseli kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   <h2>Kodunun görseli</h2>
+   <div id="vizBody"></div>
+  </aside>
+ </div>
+ <div class="shade hidden" id="shade"></div>
+ <button class="vtab hidden" id="vtab">Görseli aç</button>
+</main>
+
+<div id="modalRoot"></div>
+
+<script type="text/python" id="harness">
+import sys, io, ast, json, builtins
+
+class _Asim(Exception):
+    pass
+
+class _CokCikti(Exception):
+    pass
+
+_IZIN = (int, float, str, bool, list, tuple, dict, type(None))
+
+def _guvenli(v, d=0):
+    if isinstance(v, bool) or v is None or isinstance(v, str):
+        return v
+    if isinstance(v, int):
+        return v if abs(v) < 2**53 else str(v)
+    if isinstance(v, float):
+        if v != v or v in (float('inf'), float('-inf')):
+            return str(v)
+        return v
+    if isinstance(v, (list, tuple)):
+        if d > 3:
+            return '...'
+        return [_guvenli(x, d + 1) for x in list(v)[:300]]
+    if isinstance(v, dict):
+        if d > 3:
+            return '...'
+        return {str(k): _guvenli(x, d + 1) for k, x in list(v.items())[:300]}
+    return '<' + type(v).__name__ + '>'
+
+def _hata_satiri(e):
+    tb = e.__traceback__
+    satir = 0
+    while tb is not None:
+        if tb.tb_frame.f_code.co_filename == '<kod>':
+            satir = tb.tb_lineno
+        tb = tb.tb_next
+    return satir
+
+def _calistir(kod, girdiler_json, cagrilar_json, sinir=60000):
+    girdiler = json.loads(girdiler_json)
+    cagrilar = json.loads(cagrilar_json)
+    parcalar = []
+    cikti = []
+    boyut = [0]
+    class _Yaz:
+        def write(self, s):
+            s = str(s)
+            boyut[0] += len(s)
+            if boyut[0] > 40000:
+                raise _CokCikti()
+            cikti.append(s)
+            parcalar.append(['o', s])
+            return len(s)
+        def flush(self):
+            pass
+    kuyruk = list(girdiler)
+    def _input(soru=''):
+        parcalar.append(['p', str(soru)])
+        if not kuyruk:
+            raise EOFError('girdi bitti')
+        v = kuyruk.pop(0)
+        parcalar.append(['i', v + '\n'])
+        return v
+    b = dict(builtins.__dict__)
+    b['input'] = _input
+    g = {'__name__': '__main__', '__builtins__': b}
+    sonuc = {'ok': True, 'err': None, 'calls': [], 'left': 0}
+    try:
+        derlenmis = compile(kod, '<kod>', 'exec')
+    except SyntaxError as e:
+        sonuc['ok'] = False
+        sonuc['err'] = {'type': type(e).__name__, 'msg': str(e.msg), 'line': e.lineno or 0, 'text': (e.text or '').rstrip('\n')}
+        sonuc['parts'] = []
+        sonuc['out'] = ''
+        sonuc['vars'] = {}
+        return json.dumps(sonuc)
+    sayac = [0]
+    son = [0]
+    def _iz(frame, olay, arg):
+        if frame.f_code.co_filename != '<kod>':
+            return None
+        if olay == 'line':
+            sayac[0] += 1
+            son[0] = frame.f_lineno
+            if sayac[0] > sinir:
+                raise _Asim()
+        return _iz
+    eski_out, eski_err = sys.stdout, sys.stderr
+    sys.stdout = _Yaz()
+    sys.stderr = _Yaz()
+    def _hata(e):
+        if isinstance(e, _Asim):
+            return {'type': 'Sonsuz', 'msg': '', 'line': son[0]}
+        if isinstance(e, _CokCikti):
+            return {'type': 'CokCikti', 'msg': '', 'line': son[0]}
+        if isinstance(e, RecursionError):
+            return {'type': 'RecursionError', 'msg': str(e), 'line': _hata_satiri(e)}
+        return {'type': type(e).__name__, 'msg': str(e), 'line': _hata_satiri(e)}
+    sys.settrace(_iz)
+    try:
+        try:
+            exec(derlenmis, g)
+        except SystemExit:
+            pass
+        except BaseException as e:
+            sonuc['ok'] = False
+            sonuc['err'] = _hata(e)
+        if sonuc['ok']:
+            for c in cagrilar:
+                ad, argumanlar = c[0], c[1]
+                f = g.get(ad)
+                if not callable(f):
+                    sonuc['calls'].append({'e': 'yok'})
+                    continue
+                try:
+                    sayac[0] = 0
+                    sonuc['calls'].append({'v': _guvenli(f(*argumanlar))})
+                except BaseException as e:
+                    sonuc['calls'].append({'e': _hata(e)['type']})
+    finally:
+        sys.settrace(None)
+        sys.stdout, sys.stderr = eski_out, eski_err
+    d = {}
+    for k, v in g.items():
+        if k.startswith('_') or not isinstance(v, _IZIN):
+            continue
+        d[k] = _guvenli(v)
+    sonuc['vars'] = d
+    sonuc['out'] = ''.join(cikti)
+    sonuc['parts'] = parcalar
+    sonuc['left'] = len(kuyruk)
+    return json.dumps(sonuc, ensure_ascii=False)
+
+def _ozellikler(kod):
+    try:
+        agac = ast.parse(kod)
+    except Exception:
+        return '[]'
+    s = set()
+    for n in ast.walk(agac):
+        s.add(type(n).__name__)
+        if isinstance(n, ast.Call):
+            f = n.func
+            if isinstance(f, ast.Name):
+                s.add('call:' + f.id)
+            elif isinstance(f, ast.Attribute):
+                s.add('m:' + f.attr)
+        elif isinstance(n, ast.FunctionDef):
+            s.add('def:' + n.name)
+        elif isinstance(n, (ast.BinOp, ast.AugAssign)):
+            s.add('op:' + type(n.op).__name__)
+        elif isinstance(n, ast.If) and n.orelse:
+            if len(n.orelse) == 1 and isinstance(n.orelse[0], ast.If):
+                s.add('Elif')
+            else:
+                s.add('Else')
+        elif isinstance(n, ast.JoinedStr):
+            s.add('fstring')
+    return json.dumps(sorted(s))
+</script>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" async id="pyScript"></script>
+<script>
+{
+/* ============================================================
+   AYARLAR (öğretmen burayı düzenleyebilir)
+   ============================================================ */
+const AYAR = {
+  // Google E-Tablolar'a veri göndermek için Apps Script web uygulaması adresi.
+  // Boş bırakılırsa veriler yalnızca cihazda saklanır.
+  VERI_URL: "",
+  // true: aşamalar sırayla açılır. false: tüm aşamalar açık.
+  SIRALI: true,
+  // Gönderilen kodun en fazla karakter sayısı
+  KOD_SINIR: 3000
+};
+
+/* ============================================================
+   AŞAMALAR
+   ============================================================ */
+const BOLUMLER = [
+ {ad:"İlk Adımlar: Okul Kantini", ac:"Ekrana yazdırma, değişkenler ve dört işlem", renk:"#0e7a82", kav:["print()","değişken","+ - * /","// %"], ic:'<path d="M4 10h16l-1.5 10h-13z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'},
+ {ad:"Kullanıcıdan Bilgi Al: Market ve Fatura", ac:"input(), tür dönüşümü ve hesaplama", renk:"#2f6fb5", kav:["input()","int()","float()","round()"], ic:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'},
+ {ad:"Karar Ver: Akıllı Şehir", ac:"if, elif, else ve mantıksal işlemler", renk:"#c2410c", kav:["if","elif","else","and / or","=="], ic:'<rect x="8" y="2" width="8" height="20" rx="3"/><circle cx="12" cy="7" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="17" r="1.6"/>'},
+ {ad:"Döngüler: Tasarruf ve Spor", ac:"for, range(), while ve biriktirme", renk:"#7c3aed", kav:["for","range()","while","+="], ic:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'},
+ {ad:"Listeler: Sınıfın Verileri", ac:"liste oluşturma, append(), len(), sum(), max()", renk:"#0f766e", kav:["[ ]","append()","len()","sum()","max() min()","index()"], ic:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/>'},
+ {ad:"Fonksiyonlar: Akıllı Okul Projesi", ac:"def, parametre, return ve büyük proje", renk:"#b4235a", kav:["def","parametre","return","break"], ic:'<path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/>'}
+];
+
+const ASAMALAR = [
+/* ---------- BÖLÜM 1 ---------- */
+{b:0, ad:"Kantin tabelası", zor:"k",
+ hikaye:"Okulunun kantini yeni bir dijital tabela aldı. Tabelada görünecek mesajları Python ile ekrana yazdıracaksın.",
+ gorev:`<p>Ekrana alt alta şu iki satırı yazdır:</p><ul><li><code>Okul Kantinine Hoş Geldiniz</code></li><li><code>Açılış saati: 08.00</code></li></ul><p>İlk satır hazır, ikinciyi sen ekle.</p>`,
+ bilgi:`<b>print()</b> parantez içindeki metni ekrana yazar. Metinler çift tırnak <code>" "</code> içine yazılır. Her print() yeni bir satıra yazar.<pre>print("Merhaba")\nprint("Dünya")</pre>`,
+ bas:`# print() ekrana yazı yazar.
+# Metinleri tırnak içinde yazmalısın.
+print("Okul Kantinine Hoş Geldiniz")
+# İkinci satırı sen yaz:
+`,
+ coz:`print("Okul Kantinine Hoş Geldiniz")
+print("Açılış saati: 08.00")`,
+ testler:[[]], gerek:[{k:"call:print",m:"print() fonksiyonunu kullanmalısın."}],
+ ipucu:["Ekrana yeni bir satır yazdırmak için yeni bir print() kullanmalısın.","Metin tırnak içinde olmalı: print(\"...\") Tırnakları ve parantezi kapatmayı unutma.",{t:"Son satıra şunu ekle:",k:`print("Açılış saati: 08.00")`}],
+ viz:"tabela", ogrendin:"print() ile ekrana metin yazdırdın. Bilgisayara verdiğin her komut sırayla, yukarıdan aşağıya çalıştı."},
+
+{b:0, ad:"Fiyat etiketleri", zor:"k",
+ hikaye:"Kantin görevlisi fiyatları sürekli değiştiriyor. Fiyatları değişkenlerde tutarsan, değiştirmek için tek bir satırı düzeltmen yeter.",
+ gorev:`<p><code>tost</code> değişkenine <b>25</b>, <code>ayran</code> değişkenine <b>10</b> değerini ata. Sonra fiyatları yazdır:</p><ul><li><code>Tost: 25 TL</code></li><li><code>Ayran: 10 TL</code></li></ul>`,
+ bilgi:`<b>Değişken</b>, bir değeri saklayan isimli kutudur. <code>=</code> işareti sağdaki değeri soldaki değişkene koyar. print() içinde virgülle birden fazla şeyi yan yana yazdırabilirsin.<pre>yas = 16\nprint("Yaşım:", yas)</pre>`,
+ bas:`tost = 25
+# ayran değişkenini oluştur ve 10 değerini ver
+
+print("Tost:", tost, "TL")
+# ayranın fiyatını aynı şekilde yazdır
+`,
+ coz:`tost = 25
+ayran = 10
+print("Tost:", tost, "TL")
+print("Ayran:", ayran, "TL")`,
+ testler:[[]], degisken:["tost","ayran"], gerek:[{k:"Assign",m:"Değişkenlere = ile değer atamalısın."}],
+ ipucu:["Yeni bir değişken oluşturmak için: degisken_adi = değer","ayran = 10 satırını ekle. Sonra tost için yazılan print satırının bir benzerini ayran için yaz.",{t:"Eksik satırlar:",k:`ayran = 10\nprint("Ayran:", ayran, "TL")`}],
+ viz:"etiket", ogrendin:"Değişkenlere değer atadın ve print() içinde metin ile değişkeni virgülle birlikte yazdırdın."},
+
+{b:0, ad:"Hesap fişi", zor:"k",
+ hikaye:"Ali kantinden bir tost, bir ayran ve bir su aldı. Kasadaki program toplam tutarı hesaplamalı.",
+ gorev:`<p>Fiyatlar değişkenlerde hazır. <code>toplam</code> adında bir değişken oluştur ve üç ürünün fiyatlarını <b>toplayarak</b> içine koy. Sonra şunu yazdır:</p><ul><li><code>Toplam tutar: 40 TL</code></li></ul><p>40'ı elle yazma; değişkenleri topla!</p>`,
+ bilgi:`Python'da dört işlem: <code>+</code> toplama, <code>-</code> çıkarma, <code>*</code> çarpma, <code>/</code> bölme. Sonucu bir değişkende saklayabilirsin.<pre>a = 7\nb = 3\nsonuc = a + b   # 10</pre>`,
+ bas:`tost = 25
+ayran = 10
+su = 5
+# toplam değişkenini hesapla
+toplam =
+# toplamı yazdır
+`,
+ coz:`tost = 25
+ayran = 10
+su = 5
+toplam = tost + ayran + su
+print("Toplam tutar:", toplam, "TL")`,
+ testler:[[]], degisken:["toplam"], gerek:[{k:"op:Add",m:"Toplama için + işlecini kullanmalısın."}],
+ ipucu:["toplam = satırının sağı boş. Oraya üç değişkeni + ile toplayan bir ifade yazmalısın.","toplam = tost + ... şeklinde devam et. Sonra print ile \"Toplam tutar:\", toplam ve \"TL\" yazdır.",{t:"Çözüme çok yakın:",k:`toplam = tost + ayran + su\nprint("Toplam tutar:", toplam, "TL")`}],
+ viz:"fis", ogrendin:"Değişkenlerle aritmetik işlem yaptın. Fiyat değişse bile program doğru toplamı hesaplar."},
+
+{b:0, ad:"Para üstü", zor:"k",
+ hikaye:"Ali kasaya 100 TL verdi. Kasiyerin ne kadar para üstü vermesi gerektiğini program hesaplasın.",
+ gorev:`<p><code>para_ustu</code> değişkenini <code>odenen - toplam</code> olarak hesapla ve yazdır:</p><ul><li><code>Ödenen: 100 TL</code></li><li><code>Para üstü: 60 TL</code></li></ul>`,
+ bilgi:`Değişken isimlerinde boşluk ve Türkçe karakter kullanmamak iyi bir alışkanlıktır. Kelimeleri alt çizgi ile ayır: <code>para_ustu</code>, <code>ogrenci_sayisi</code>.`,
+ bas:`tost = 25
+ayran = 10
+su = 5
+toplam = tost + ayran + su
+odenen = 100
+# para üstünü hesapla
+
+print("Ödenen:", odenen, "TL")
+# para üstünü yazdır
+`,
+ coz:`tost = 25
+ayran = 10
+su = 5
+toplam = tost + ayran + su
+odenen = 100
+para_ustu = odenen - toplam
+print("Ödenen:", odenen, "TL")
+print("Para üstü:", para_ustu, "TL")`,
+ testler:[[]], degisken:["para_ustu"], gerek:[{k:"op:Sub",m:"Çıkarma için - işlecini kullanmalısın."}],
+ ipucu:["Para üstü = ödenen para - toplam tutar.","para_ustu = odenen - toplam satırını ekle, sonra bir print daha yaz.",{t:"Eksik satırlar:",k:`para_ustu = odenen - toplam\nprint("Para üstü:", para_ustu, "TL")`}],
+ viz:"paraustu", ogrendin:"Çıkarma işlemi yaptın. Program para üstünü hangi banknotlarla verebileceğini de görselde gösteriyor."},
+
+{b:0, ad:"Sınıf siparişi", zor:"o",
+ hikaye:"Sınıfın (28 kişi) gezi için kantinden tost sipariş ediyor. Bir tepsiye 6 tost sığıyor. Kaç tam tepsi dolar, son tepside kaç tost kalır?",
+ gorev:`<p>Üç değişkeni hesapla:</p><ul><li><code>toplam_tutar</code>: öğrenci sayısı x tost fiyatı</li><li><code>tam_tepsi</code>: kaç tepsi tamamen dolar (tam bölme <code>//</code>)</li><li><code>kalan</code>: son tepsideki tost sayısı (kalan <code>%</code>)</li></ul>`,
+ bilgi:`<code>//</code> tam bölme yapar, küsuratı atar. <code>%</code> bölümden kalanı verir.<pre>17 // 5   # 3\n17 % 5    # 2</pre>`,
+ bas:`ogrenci = 28
+tost_fiyati = 25
+tepsi_kapasitesi = 6
+
+toplam_tutar =
+tam_tepsi =
+kalan =
+
+print("Toplam tutar:", toplam_tutar, "TL")
+print("Tam dolu tepsi:", tam_tepsi)
+print("Son tepsideki tost:", kalan)
+`,
+ coz:`ogrenci = 28
+tost_fiyati = 25
+tepsi_kapasitesi = 6
+toplam_tutar = ogrenci * tost_fiyati
+tam_tepsi = ogrenci // tepsi_kapasitesi
+kalan = ogrenci % tepsi_kapasitesi
+print("Toplam tutar:", toplam_tutar, "TL")
+print("Tam dolu tepsi:", tam_tepsi)
+print("Son tepsideki tost:", kalan)`,
+ testler:[[]], degisken:["toplam_tutar","tam_tepsi","kalan"],
+ gerek:[{k:"op:Mult",m:"Çarpma için * kullanmalısın."},{k:"op:FloorDiv",m:"Tam tepsi sayısı için // (tam bölme) kullanmalısın."},{k:"op:Mod",m:"Kalan tost için % (mod) kullanmalısın."}],
+ ipucu:["Üç satırın sağı boş. Çarpma için *, tam bölme için //, kalan için % işlecini kullan.","28 // 6 = 4 ve 28 % 6 = 4 olur. Sayıları değil değişkenleri kullan: ogrenci // tepsi_kapasitesi",{t:"Doldurman gereken satırlar:",k:`toplam_tutar = ogrenci * tost_fiyati\ntam_tepsi = ogrenci // tepsi_kapasitesi\nkalan = ogrenci % tepsi_kapasitesi`}],
+ viz:"tepsi", ogrendin:"// ve % işleçleriyle gruplama problemi çözdün. Bu yöntem otobüs, sıra, takım dağıtımı gibi pek çok problemde kullanılır."},
+
+/* ---------- BÖLÜM 2 ---------- */
+{b:1, ad:"Öğrenci kartı", zor:"k",
+ hikaye:"Okul kütüphanesi yeni öğrenci kartı basıyor. Program öğrencinin adını ve sınıfını sorup karşılama mesajı yazmalı.",
+ gorev:`<p><code>input()</code> ile önce adı, sonra sınıfı al. Şunu yazdır:</p><ul><li><code>Hoş geldin, Ayşe</code></li><li><code>Sınıfın: 10-A</code></li></ul><p>Program farklı isimlerle test edilecek.</p>`,
+ bilgi:`<b>input()</b> kullanıcıdan bilgi alır ve onu metin olarak döndürür. Parantez içine soruyu yazabilirsin.<pre>sehir = input("Şehrin: ")\nprint("Yaşadığın şehir:", sehir)</pre>Bu uygulamada girdileri kodun altındaki "Girdiler" kutusuna yazarsın.`,
+ bas:`ad = input("Adın: ")
+# sınıfı da input ile al
+
+print("Hoş geldin,", ad)
+# sınıfı yazdır
+`,
+ coz:`ad = input("Adın: ")
+sinif = input("Sınıfın: ")
+print("Hoş geldin,", ad)
+print("Sınıfın:", sinif)`,
+ testler:[["Ayşe","10-A"],["Mehmet","10-C"],["Zeynep","9-B"]], gerek:[{k:"call:input",m:"Bilgileri input() ile almalısın."}],
+ ipucu:["İkinci bilgi için ad = input(...) satırının bir benzerini yaz.","sinif = input(\"Sınıfın: \") yazıp sonra print(\"Sınıfın:\", sinif) ekle.",{t:"Eksik satırlar:",k:`sinif = input("Sınıfın: ")\nprint("Sınıfın:", sinif)`}],
+ viz:"kart", ogrendin:"input() ile kullanıcıdan bilgi aldın. Artık programın her çalıştığında farklı kişilere göre çalışıyor."},
+
+{b:1, ad:"Yaş hesaplayıcı (hata avı)", zor:"k",
+ hikaye:"Bir arkadaşın yaş hesaplayan bir program yazmış ama program hata veriyor. Hatayı bul ve düzelt!",
+ gorev:`<p>Program doğum yılını alıp 2026 yılında kaç yaşında olunacağını yazmalı:</p><ul><li><code>2026 yılında 16 yaşındasın.</code></li></ul><p>Önce "Çalıştır"a basıp hatayı gör, sonra düzelt.</p>`,
+ bilgi:`input() <b>her zaman metin (str)</b> döndürür. "2010" bir metindir, 2010 ise bir sayıdır. Metni tam sayıya çevirmek için <b>int()</b> kullanılır.<pre>x = int("2010")   # artık sayı\nprint(2026 - x)   # 16</pre>`,
+ bas:`dogum_yili = input("Doğum yılın: ")
+# input() her zaman metin (str) döndürür!
+yas = 2026 - dogum_yili
+print("2026 yılında", yas, "yaşındasın.")
+`,
+ coz:`dogum_yili = int(input("Doğum yılın: "))
+yas = 2026 - dogum_yili
+print("2026 yılında", yas, "yaşındasın.")`,
+ testler:[["2010"],["2009"],["2011"]], gerek:[{k:"call:int",m:"Metni sayıya çevirmek için int() kullanmalısın."}],
+ ipucu:["Hata mesajı: metin (str) ile sayı (int) arasında çıkarma yapılamaz diyor.","input(...) ifadesini int( ) içine al. Böylece metin sayıya dönüşür.",{t:"İlk satırı böyle değiştir:",k:`dogum_yili = int(input("Doğum yılın: "))`}],
+ viz:"pasta", ogrendin:"Bir hatayı okuyup düzelttin (debug). int() ile metni sayıya çevirmek, input() ile hesap yapan her programda gereklidir."},
+
+{b:1, ad:"Manav hesabı", zor:"k",
+ hikaye:"Pazardaki manav, kilo fiyatı ve tartılan miktar ile ödenecek tutarı hesaplayan bir program istiyor. Fiyat ve kilo ondalıklı olabilir.",
+ gorev:`<p>Kilo fiyatını ve kaç kilo alındığını <code>float()</code> ile al. Tutarı hesapla ve 2 basamağa yuvarlayarak yazdır:</p><ul><li><code>Ödenecek tutar: 37.5 TL</code> (fiyat 12.5, kilo 3 için)</li></ul>`,
+ bilgi:`<b>float()</b> ondalıklı sayıya çevirir. Python'da ondalık ayırıcı <b>nokta</b>dır: 12.5<br><b>round(sayı, 2)</b> sayıyı virgülden sonra 2 basamağa yuvarlar.<pre>round(3.14159, 2)   # 3.14</pre>`,
+ bas:`fiyat = float(input("Kilo fiyatı: "))
+kg =
+tutar =
+print("Ödenecek tutar:", round(tutar, 2), "TL")
+`,
+ coz:`fiyat = float(input("Kilo fiyatı: "))
+kg = float(input("Kaç kilo: "))
+tutar = fiyat * kg
+print("Ödenecek tutar:", round(tutar, 2), "TL")`,
+ testler:[["12.5","3"],["18.75","2.4"],["30","1.5"]], gerek:[{k:"call:float",m:"Ondalıklı sayılar için float() kullanmalısın."},{k:"op:Mult",m:"Tutar için çarpma (*) kullanmalısın."}],
+ ipucu:["kg değişkenini de fiyat gibi kullanıcıdan almalısın.","kg = float(input(\"Kaç kilo: \")) ve tutar = fiyat * kg",{t:"Eksik iki satır:",k:`kg = float(input("Kaç kilo: "))\ntutar = fiyat * kg`}],
+ viz:"manav", ogrendin:"float() ile ondalıklı sayılarla çalıştın ve round() ile sonucu yuvarladın."},
+
+{b:1, ad:"İndirim kampanyası", zor:"o",
+ hikaye:"Bir mağaza 'Okula dönüş' kampanyası yapıyor. Kasada ürünün fiyatı ve indirim yüzdesi girilince indirimli fiyat hesaplanmalı.",
+ gorev:`<p><code>indirim</code> = fiyat x yüzde / 100, <code>yeni_fiyat</code> = fiyat - indirim. İkisini yazdır:</p><ul><li><code>İndirim: 30.0 TL</code></li><li><code>Yeni fiyat: 170.0 TL</code></li></ul><p>(200 TL, %15 için)</p>`,
+ bilgi:`Yüzde hesabı: bir sayının yüzde 15'i = sayı * 15 / 100. İşlem önceliği matematikteki gibidir: önce * ve /, sonra + ve -. Parantez kullanarak sırayı değiştirebilirsin.`,
+ bas:`fiyat = float(input("Fiyat: "))
+yuzde = float(input("İndirim yüzdesi: "))
+
+# indirim miktarını ve yeni fiyatı hesapla
+
+
+print("İndirim:", round(indirim, 2), "TL")
+print("Yeni fiyat:", round(yeni_fiyat, 2), "TL")
+`,
+ coz:`fiyat = float(input("Fiyat: "))
+yuzde = float(input("İndirim yüzdesi: "))
+indirim = fiyat * yuzde / 100
+yeni_fiyat = fiyat - indirim
+print("İndirim:", round(indirim, 2), "TL")
+print("Yeni fiyat:", round(yeni_fiyat, 2), "TL")`,
+ testler:[["200","15"],["349.90","10"],["80","25"]], gerek:[{k:"op:Div",m:"Yüzde hesabı için / kullanmalısın."}],
+ ipucu:["İki değişken tanımlaman gerekiyor: indirim ve yeni_fiyat.","indirim = fiyat * yuzde / 100 ve yeni_fiyat = fiyat - indirim",{t:"Hesap satırları:",k:`indirim = fiyat * yuzde / 100\nyeni_fiyat = fiyat - indirim`}],
+ viz:"indirim", ogrendin:"Yüzde hesabını programa dönüştürdün. Gerçek mağazalardaki kasa programları da aynı mantıkla çalışır."},
+
+{b:1, ad:"Elektrik faturası", zor:"o",
+ hikaye:"Ailen bu ayki elektrik faturasının neden yüksek geldiğini merak ediyor. Tüketimden faturayı hesaplayan bir program yaz.",
+ gorev:`<p>Tüketimi (kWh) al. Birim fiyat 2.6 TL, KDV oranı %20.</p><ul><li><code>enerji_bedeli</code> = kwh x birim fiyat</li><li><code>kdv</code> = enerji_bedeli x KDV oranı</li><li><code>toplam</code> = enerji_bedeli + kdv</li></ul>`,
+ bilgi:`Değeri hiç değişmeyecek sayıları BÜYÜK HARFLİ isimlerle yazmak bir gelenektir (sabit). Böylece birim fiyat değişince tek satırı düzeltmen yeter.`,
+ bas:`BIRIM_FIYAT = 2.6
+KDV_ORANI = 0.20
+
+kwh = float(input("Tüketim (kWh): "))
+# hesapları yap
+
+
+
+print("Enerji bedeli:", round(enerji_bedeli, 2), "TL")
+print("KDV:", round(kdv, 2), "TL")
+print("Toplam fatura:", round(toplam, 2), "TL")
+`,
+ coz:`BIRIM_FIYAT = 2.6
+KDV_ORANI = 0.20
+kwh = float(input("Tüketim (kWh): "))
+enerji_bedeli = kwh * BIRIM_FIYAT
+kdv = enerji_bedeli * KDV_ORANI
+toplam = enerji_bedeli + kdv
+print("Enerji bedeli:", round(enerji_bedeli, 2), "TL")
+print("KDV:", round(kdv, 2), "TL")
+print("Toplam fatura:", round(toplam, 2), "TL")`,
+ testler:[["150"],["230"],["87.5"]], gerek:[{k:"call:float",m:"Tüketimi float() ile almalısın."}],
+ ipucu:["Üç değişkeni sırayla hesapla: önce enerji_bedeli, sonra kdv, sonra toplam.","enerji_bedeli = kwh * BIRIM_FIYAT ile başla. kdv için enerji_bedeli'ni KDV_ORANI ile çarp.",{t:"Hesap satırları:",k:`enerji_bedeli = kwh * BIRIM_FIYAT\nkdv = enerji_bedeli * KDV_ORANI\ntoplam = enerji_bedeli + kdv`}],
+ viz:"fatura", ogrendin:"Birbirine bağlı hesapları sırayla yaptın: bir değişkenin sonucu, sonraki hesabın girdisi oldu."},
+
+/* ---------- BÖLÜM 3 ---------- */
+{b:2, ad:"Ateş ölçer", zor:"k",
+ hikaye:"Okul revirindeki dijital termometre, ölçülen sıcaklığa göre öğrenciye mesaj göstermeli.",
+ gorev:`<p>Vücut sıcaklığını al.</p><ul><li>37.5 veya üstüyse: <code>Ateşin var, dinlenmelisin.</code></li><li>Değilse: <code>Ateşin yok, derse dönebilirsin.</code></li></ul>`,
+ bilgi:`<b>if</b> koşul doğruysa altındaki girintili satırları çalıştırır, <b>else</b> koşul yanlışsa çalışır. Koşuldan sonra <code>:</code> konur ve alt satırlar 4 boşluk içeriden başlar.<pre>if puan >= 50:\n    print("Geçtin")\nelse:\n    print("Kaldın")</pre>`,
+ bas:`sicaklik = float(input("Vücut sıcaklığı: "))
+
+if sicaklik >= 37.5:
+    print("Ateşin var, dinlenmelisin.")
+# else bloğunu yaz
+`,
+ coz:`sicaklik = float(input("Vücut sıcaklığı: "))
+if sicaklik >= 37.5:
+    print("Ateşin var, dinlenmelisin.")
+else:
+    print("Ateşin yok, derse dönebilirsin.")`,
+ testler:[["38.2"],["36.6"],["37.5"],["37.4"]], gerek:[{k:"If",m:"if kullanmalısın."},{k:"Else",m:"Koşul yanlış olduğunda çalışacak bir else bloğu yazmalısın."}],
+ ipucu:["Koşul yanlış olduğunda da bir mesaj yazmalısın: else kullan.","else: satırı if ile aynı hizada başlar, altındaki print 4 boşluk içeride olur.",{t:"Eklenecek kısım:",k:`else:\n    print("Ateşin yok, derse dönebilirsin.")`}],
+ viz:"termometre", ogrendin:"Program ilk kez karar verdi! if/else ile programın farklı durumlarda farklı davranmasını sağladın."},
+
+{b:2, ad:"Otobüs koltuğu", zor:"k",
+ hikaye:"Okul gezisinde otobüs biletinde sadece koltuk numarası yazıyor. Tek numaralar solda, çift numaralar sağda. Program öğrenciye koltuğunun yerini söylesin.",
+ gorev:`<p>Koltuk numarasını al.</p><ul><li>Çift ise: <code>Koltuğun sağ tarafta.</code></li><li>Tek ise: <code>Koltuğun sol tarafta.</code></li></ul><p><code>___</code> yazan yeri doldur.</p>`,
+ bilgi:`Bir sayı çiftse 2'ye bölümünden kalan 0'dır. Eşitlik kontrolü için <b>==</b> kullanılır (= atamadır, == karşılaştırmadır).<pre>if sayi % 2 == 0:\n    print("çift")</pre>`,
+ bas:`koltuk = int(input("Koltuk no: "))
+
+# Çift sayılar 2'ye bölündüğünde kalan 0 olur.
+if ___:
+    print("Koltuğun sağ tarafta.")
+else:
+    print("Koltuğun sol tarafta.")
+`,
+ coz:`koltuk = int(input("Koltuk no: "))
+if koltuk % 2 == 0:
+    print("Koltuğun sağ tarafta.")
+else:
+    print("Koltuğun sol tarafta.")`,
+ testler:[["14"],["7"],["1"],["40"]], gerek:[{k:"op:Mod",m:"Tek/çift kontrolü için % kullanmalısın."},{k:"If",m:"if kullanmalısın."}],
+ ipucu:["Koşul, koltuk numarasının 2'ye bölümünden kalanın 0 olup olmadığını sormalı.","koltuk % 2 ifadesi kalanı verir. Bunu 0 ile == kullanarak karşılaştır.",{t:"if satırı:",k:`if koltuk % 2 == 0:`}],
+ viz:"otobus", ogrendin:"% ve == ile tek/çift kontrolü yaptın. Bu koşul; sıra, nöbet ve oturma düzeni programlarında çok kullanılır."},
+
+{b:2, ad:"Trafik lambası", zor:"o",
+ hikaye:"Akıllı şehir projesinde, görme engelli yayalar için trafik lambası rengini sesli komuta çeviren bir program gerekiyor.",
+ gorev:`<p>Renk adını al (küçük harfle).</p><ul><li><code>kırmızı</code> ise <code>DUR</code></li><li><code>sarı</code> ise <code>HAZIRLAN</code></li><li><code>yeşil</code> ise <code>GEÇ</code></li><li>başka bir şeyse <code>Geçersiz renk!</code></li></ul>`,
+ bilgi:`Birden fazla koşul için <b>elif</b> (else if) kullanılır. Python koşulları yukarıdan aşağıya dener; ilk doğru olanı çalıştırır, gerisine bakmaz.<pre>if x == 1:\n    ...\nelif x == 2:\n    ...\nelse:\n    ...</pre>`,
+ bas:`renk = input("Lamba rengi: ")
+
+if renk == "kırmızı":
+    print("DUR")
+# elif ile sarı ve yeşil renkleri ekle
+
+else:
+    print("Geçersiz renk!")
+`,
+ coz:`renk = input("Lamba rengi: ")
+if renk == "kırmızı":
+    print("DUR")
+elif renk == "sarı":
+    print("HAZIRLAN")
+elif renk == "yeşil":
+    print("GEÇ")
+else:
+    print("Geçersiz renk!")`,
+ testler:[["kırmızı"],["sarı"],["yeşil"],["mavi"]], gerek:[{k:"Elif",m:"Birden fazla koşul için elif kullanmalısın."}],
+ ipucu:["if ile else arasına iki tane elif bloğu eklemelisin.","elif renk == \"sarı\": yaz, altına 4 boşluk içeriden print(\"HAZIRLAN\") ekle. Yeşil için de aynısını yap.",{t:"Eklenecek bloklar:",k:`elif renk == "sarı":\n    print("HAZIRLAN")\nelif renk == "yeşil":\n    print("GEÇ")`}],
+ viz:"lamba", ogrendin:"if-elif-else zinciriyle çok seçenekli karar verdin. Metinleri == ile karşılaştırdın."},
+
+{b:2, ad:"Karne notu", zor:"o",
+ hikaye:"Öğretmenin, sınav puanını karne notuna çeviren bir program istiyor. Hatalı girilen puanları da yakalamalı.",
+ gorev:`<p>Puanı al ve yazdır:</p><ul><li>0'dan küçük veya 100'den büyükse: <code>Geçersiz puan</code></li><li>85-100: <code>Notun: 5 (Pekiyi)</code></li><li>70-84: <code>Notun: 4 (İyi)</code></li><li>60-69: <code>Notun: 3 (Orta)</code></li><li>50-59: <code>Notun: 2 (Geçer)</code></li><li>0-49: <code>Notun: 1 (Geçmez)</code></li></ul>`,
+ bilgi:`<b>or</b>: iki koşuldan biri doğruysa doğrudur. <b>and</b>: ikisi de doğruysa doğrudur. elif zincirinde sıralama önemlidir: önce büyük aralıkları kontrol edersen alt sınırı yazman yeterli olur.`,
+ bas:`puan = int(input("Sınav puanı: "))
+
+if puan < 0 or puan > 100:
+    print("Geçersiz puan")
+elif puan >= 85:
+    print("Notun: 5 (Pekiyi)")
+# diğer aralıkları tamamla
+
+`,
+ coz:`puan = int(input("Sınav puanı: "))
+if puan < 0 or puan > 100:
+    print("Geçersiz puan")
+elif puan >= 85:
+    print("Notun: 5 (Pekiyi)")
+elif puan >= 70:
+    print("Notun: 4 (İyi)")
+elif puan >= 60:
+    print("Notun: 3 (Orta)")
+elif puan >= 50:
+    print("Notun: 2 (Geçer)")
+else:
+    print("Notun: 1 (Geçmez)")`,
+ testler:[["92"],["85"],["84"],["70"],["63"],["50"],["49"],["0"],["100"],["105"],["-3"]], gerek:[{k:"Elif",m:"Aralıklar için elif kullanmalısın."}],
+ ipucu:["Program 85'ten büyükleri zaten yakaladı. Sıradaki elif için puan >= 70 yeterlidir, çünkü 85 ve üstü buraya hiç gelmez.","Üç elif (70, 60, 50) ve en sonda bir else (Geçmez) yazmalısın.",{t:"Devamı şöyle başlar:",k:`elif puan >= 70:\n    print("Notun: 4 (İyi)")\nelif puan >= 60:\n    print("Notun: 3 (Orta)")`}],
+ viz:"karne", ogrendin:"Aralık kontrolü yaptın ve or ile hatalı girişleri yakaladın. 11 farklı puanla test edildi; sınır değerlerin (85, 84, 50, 49) hepsi doğru çalıştı."},
+
+{b:2, ad:"Tek-çift plaka", zor:"z",
+ hikaye:"Hava kirliliği yüzünden şehirde tek-çift plaka uygulaması başladı: Ayın tek günlerinde son rakamı tek olan araçlar, çift günlerinde son rakamı çift olan araçlar trafiğe çıkabiliyor.",
+ gorev:`<p>Önce ayın gününü, sonra plakanın son rakamını al.</p><ul><li>İkisi de tek ya da ikisi de çiftse: <code>Bugün aracını kullanabilirsin.</code></li><li>Değilse: <code>Bugün toplu taşımayı kullanmalısın.</code></li></ul>`,
+ bilgi:`Koşulları <b>and</b> ve <b>or</b> ile birleştirebilirsin. Parantezler okunurluğu artırır.<pre>if (a > 0 and b > 0) or (a < 0 and b < 0):\n    print("aynı işaretli")</pre>`,
+ bas:`gun = int(input("Ayın kaçı? "))
+plaka = int(input("Plakanın son rakamı: "))
+
+# İkisi de çift VEYA ikisi de tek olmalı
+`,
+ coz:`gun = int(input("Ayın kaçı? "))
+plaka = int(input("Plakanın son rakamı: "))
+if (gun % 2 == 0 and plaka % 2 == 0) or (gun % 2 == 1 and plaka % 2 == 1):
+    print("Bugün aracını kullanabilirsin.")
+else:
+    print("Bugün toplu taşımayı kullanmalısın.")`,
+ testler:[["15","7"],["15","4"],["8","2"],["8","9"],["12","0"],["31","1"]], gerek:[{k:"If",m:"if kullanmalısın."},{k:"op:Mod",m:"Tek/çift kontrolü için % kullanmalısın."}],
+ ipucu:["Dört durum var: gün çift-plaka çift (çıkar), gün tek-plaka tek (çıkar), diğer ikisi (çıkamaz).","İki koşulu and ile, bu ikilileri de or ile birleştir: (gun % 2 == 0 and plaka % 2 == 0) or (...)",{t:"if satırı:",k:`if (gun % 2 == 0 and plaka % 2 == 0) or (gun % 2 == 1 and plaka % 2 == 1):`}],
+ viz:"plaka", ogrendin:"and ve or'u birlikte kullanarak karmaşık bir kuralı programa çevirdin. (Kısa yol: gun % 2 == plaka % 2 de aynı işi yapar!)"},
+
+/* ---------- BÖLÜM 4 ---------- */
+{b:3, ad:"Sınav geri sayımı", zor:"k",
+ hikaye:"Okulun dijital saati sınav başlamadan önce 5'ten geriye sayıp başlangıç mesajı vermeli.",
+ gorev:`<p>for döngüsü ile 5, 4, 3, 2, 1 sayılarını alt alta yazdır. Döngü bitince <code>Sınav başladı, başarılar!</code> yazdır.</p>`,
+ bilgi:`<b>for</b> döngüsü bir işi tekrar tekrar yapar. <b>range(baslangic, bitis, adim)</b> sayı dizisi üretir; bitiş sayısı <b>dahil değildir</b>.<pre>for i in range(1, 4):\n    print(i)      # 1 2 3\nfor i in range(10, 0, -2):\n    print(i)      # 10 8 6 4 2</pre>`,
+ bas:`# range(başlangıç, bitiş, adım)
+for sayi in range(5, 0, ___):
+    print(sayi)
+`,
+ coz:`for sayi in range(5, 0, -1):
+    print(sayi)
+print("Sınav başladı, başarılar!")`,
+ testler:[[]], gerek:[{k:"For",m:"for döngüsü kullanmalısın."},{k:"call:range",m:"range() kullanmalısın."}],
+ ipucu:["Geriye saymak için adım negatif olmalı.","___ yerine -1 yaz. Sonra döngünün DIŞINA (girintisiz) son mesajı yazdır.",{t:"Çözüm iskeleti:",k:`for sayi in range(5, 0, -1):\n    print(sayi)\nprint("Sınav başladı, başarılar!")`}],
+ viz:"sayac", ogrendin:"for ve range() ile tekrar eden bir işi tek satırda yaptın. Girintinin, satırın döngünün içinde mi dışında mı olduğunu belirlediğini gördün."},
+
+{b:3, ad:"Pazar fiyat listesi", zor:"k",
+ hikaye:"Pazarcı her sabah tezgaha 1'den 10 kiloya kadar fiyat listesi asıyor. Her gün elle hesaplamak yerine program yazsın.",
+ gorev:`<p>Kilo fiyatını al (tam sayı). 1'den 10'a kadar her kilo için tutarı yazdır:</p><ul><li><code>1 kg: 18 TL</code></li><li><code>2 kg: 36 TL</code> ... <code>10 kg: 180 TL</code></li></ul>`,
+ bilgi:`Döngü değişkeni (burada <code>kg</code>) her turda bir sonraki değeri alır. Döngünün içinde bu değişkeni hesaplarda kullanabilirsin.`,
+ bas:`fiyat = int(input("Kilo fiyatı: "))
+
+for kg in range(1, 11):
+    tutar = 0   # bunu doğru hesapla
+    print(kg, "kg:", tutar, "TL")
+`,
+ coz:`fiyat = int(input("Kilo fiyatı: "))
+for kg in range(1, 11):
+    tutar = kg * fiyat
+    print(kg, "kg:", tutar, "TL")`,
+ testler:[["18"],["7"],["25"]], gerek:[{k:"For",m:"for döngüsü kullanmalısın."}],
+ ipucu:["Her turda tutar, o turdaki kilo ile kilo fiyatının çarpımıdır.","tutar = 0 yerine tutar = kg * fiyat yaz.",{t:"Döngünün içi:",k:`    tutar = kg * fiyat\n    print(kg, "kg:", tutar, "TL")`}],
+ viz:"pazar", ogrendin:"Döngü değişkenini hesapta kullandın. 10 satırlık tabloyu 3 satır kodla ürettin."},
+
+{b:3, ad:"Kumbara", zor:"o",
+ hikaye:"Her hafta harçlığından 75 TL'yi kumbaraya atıyorsun. Program her haftanın sonunda kumbarada ne kadar para olduğunu göstersin.",
+ gorev:`<p>Kaç hafta biriktireceğini al. Her hafta <code>birikim</code>'i 75 artır ve yazdır:</p><ul><li><code>Hafta 1: 75 TL</code></li><li><code>Hafta 2: 150 TL</code> ...</li></ul><p>En sonda: <code>Toplam birikim: 300 TL</code> (4 hafta için)</p>`,
+ bilgi:`<b>Biriktirici değişken</b>: döngüden önce 0 yapılır, her turda üzerine eklenir. <code>a += 5</code>, <code>a = a + 5</code> ile aynıdır.<br><b>f-string</b> ile metin içine değişken yerleştirebilirsin: <code>f"Hafta {hafta}"</code>`,
+ bas:`haftalik = 75
+hafta_sayisi = int(input("Kaç hafta? "))
+birikim = 0
+
+for hafta in range(1, hafta_sayisi + 1):
+    # birikimi artır
+
+    print(f"Hafta {hafta}: {birikim} TL")
+
+# toplam birikimi yazdır
+`,
+ coz:`haftalik = 75
+hafta_sayisi = int(input("Kaç hafta? "))
+birikim = 0
+for hafta in range(1, hafta_sayisi + 1):
+    birikim += haftalik
+    print(f"Hafta {hafta}: {birikim} TL")
+print("Toplam birikim:", birikim, "TL")`,
+ testler:[["4"],["6"],["1"]], gerek:[{k:"For",m:"for döngüsü kullanmalısın."}],
+ ipucu:["Döngünün her turunda birikim değişkenine haftalik kadar eklemelisin.","birikim += haftalik satırını print'ten önce, döngünün içine (4 boşluk) yaz. Döngü bitince toplamı yazdır.",{t:"Eksik satırlar:",k:`    birikim += haftalik\n...\nprint("Toplam birikim:", birikim, "TL")`}],
+ viz:"kumbara", ogrendin:"Biriktirici değişken kalıbını öğrendin. Toplama, sayma ve ortalama hesaplarının hepsi bu kalıba dayanır."},
+
+{b:3, ad:"Adım sayar", zor:"o",
+ hikaye:"Akıllı saatin bir haftalık adım sayılarını tutuyor. Sağlıklı yaşam için hedef günde 10000 adım.",
+ gorev:`<p>Döngü içinde 7 günün adım sayısını sırayla al. Hesapla ve yazdır:</p><ul><li><code>Toplam adım: ...</code></li><li><code>Günlük ortalama: ...</code> (yuvarlanmış)</li><li><code>Hedefe ulaşılan gün: ...</code> (10000 ve üzeri)</li></ul>`,
+ bilgi:`Döngünün içinde <b>input()</b> kullanırsan her turda yeni bir değer alırsın. Döngü içinde if kullanarak <b>sayma</b> yapabilirsin:<pre>if adim >= 10000:\n    sayac += 1</pre>`,
+ bas:`toplam = 0
+hedef_gun = 0
+
+for gun in range(1, 8):
+    adim = int(input("Gün " + str(gun) + " adım: "))
+    # toplamı güncelle
+
+    # 10000 ve üzeriyse hedef_gun'ü 1 artır
+
+
+ortalama = round(toplam / 7)
+print("Toplam adım:", toplam)
+print("Günlük ortalama:", ortalama)
+print("Hedefe ulaşılan gün:", hedef_gun)
+`,
+ coz:`toplam = 0
+hedef_gun = 0
+for gun in range(1, 8):
+    adim = int(input("Gün " + str(gun) + " adım: "))
+    toplam += adim
+    if adim >= 10000:
+        hedef_gun += 1
+ortalama = round(toplam / 7)
+print("Toplam adım:", toplam)
+print("Günlük ortalama:", ortalama)
+print("Hedefe ulaşılan gün:", hedef_gun)`,
+ testler:[["8500","12000","10000","6400","11250","9800","15000"],["3000","4500","10500","12000","2000","7000","9000"],["10000","10000","10000","10000","10000","10000","10000"]],
+ gerek:[{k:"For",m:"for döngüsü kullanmalısın."},{k:"If",m:"Hedef günleri saymak için if kullanmalısın."}],
+ ipucu:["Döngü içinde iki iş var: toplama ekleme ve koşula göre sayma.","toplam += adim yaz. Altına: if adim >= 10000: ve onun altına 8 boşluk içeriden hedef_gun += 1",{t:"Döngünün içi:",k:`    toplam += adim\n    if adim >= 10000:\n        hedef_gun += 1`}],
+ viz:"adim", ogrendin:"Döngü içinde hem toplama hem koşullu sayma yaptın. Bu, veri analizinin temelidir."},
+
+{b:3, ad:"Bisiklet hedefi", zor:"z",
+ hikaye:"Bir bisiklet almak istiyorsun. Her ay belli bir miktar biriktirirsen bisikleti kaç ayda alabileceğini bilmiyorsun. Ne kadar süreceği belli olmadığı için while döngüsü tam sana göre!",
+ gorev:`<p>Bisiklet fiyatını ve aylık birikimi al. <code>while</code> döngüsüyle birikim fiyata ulaşana kadar her ay birikimi artır.</p><ul><li><code>Bisiklet için 7 ay biriktirmelisin.</code></li><li><code>O zaman biriken para: 3150 TL</code></li></ul><p>(3000 TL ve aylık 450 TL için)</p>`,
+ bilgi:`<b>while</b> döngüsü koşul doğru olduğu sürece döner. Kaç tur döneceği önceden bilinmediğinde kullanılır.<br><b>Dikkat:</b> Döngü içinde koşulu değiştirmezsen döngü hiç bitmez (sonsuz döngü)!<pre>x = 1\nwhile x < 100:\n    x = x * 2</pre>`,
+ bas:`fiyat = int(input("Bisiklet fiyatı: "))
+aylik = int(input("Aylık birikim: "))
+
+ay = 0
+birikim = 0
+
+# birikim fiyattan küçük olduğu sürece devam et
+while ___:
+    ay += 1
+    # birikimi artır
+
+
+print("Bisiklet için", ay, "ay biriktirmelisin.")
+print("O zaman biriken para:", birikim, "TL")
+`,
+ coz:`fiyat = int(input("Bisiklet fiyatı: "))
+aylik = int(input("Aylık birikim: "))
+ay = 0
+birikim = 0
+while birikim < fiyat:
+    ay += 1
+    birikim += aylik
+print("Bisiklet için", ay, "ay biriktirmelisin.")
+print("O zaman biriken para:", birikim, "TL")`,
+ testler:[["3000","450"],["1200","200"],["5000","1000"],["750","800"]], gerek:[{k:"While",m:"Bu aşamada while döngüsü kullanmalısın."}],
+ ipucu:["Koşul: birikim, fiyattan küçük olduğu sürece.","while birikim < fiyat: yaz. Döngünün içinde birikim += aylik eklemeyi unutursan döngü hiç bitmez!",{t:"Döngü:",k:`while birikim < fiyat:\n    ay += 1\n    birikim += aylik`}],
+ viz:"bisiklet", ogrendin:"while döngüsüyle 'ne zaman biter bilmiyorum' türü problemleri çözdün. Sonsuz döngüden kaçınmak için koşulun değişmesi gerektiğini öğrendin."},
+
+/* ---------- BÖLÜM 5 ---------- */
+{b:4, ad:"Alışveriş listesi", zor:"k",
+ hikaye:"Annen markete gitmeden önce telefonundaki listeye yeni ürünler eklemeni istedi.",
+ gorev:`<p>Listeye <code>append()</code> ile <b>"peynir"</b> ve <b>"domates"</b> ekle. Sonra:</p><ul><li><code>Listede 5 ürün var.</code></li><li>Her ürünü for ile <code>- ekmek</code> şeklinde alt alta yazdır.</li></ul>`,
+ bilgi:`<b>Liste</b> birden çok değeri sırayla saklar: <code>["a", "b"]</code>. <b>append()</b> sona eleman ekler, <b>len()</b> eleman sayısını verir. for ile listenin her elemanını gezebilirsin.<pre>meyveler = ["elma"]\nmeyveler.append("armut")\nfor m in meyveler:\n    print(m)</pre>`,
+ bas:`liste = ["ekmek", "süt", "yumurta"]
+
+# append() ile "peynir" ve "domates" ekle
+
+
+print("Listede", len(liste), "ürün var.")
+# for ile her ürünü "- ürün" şeklinde yazdır
+`,
+ coz:`liste = ["ekmek", "süt", "yumurta"]
+liste.append("peynir")
+liste.append("domates")
+print("Listede", len(liste), "ürün var.")
+for urun in liste:
+    print("-", urun)`,
+ testler:[[]], degisken:["liste"], gerek:[{k:"m:append",m:"Listeye eleman eklemek için append() kullanmalısın."},{k:"For",m:"Ürünleri yazdırmak için for kullanmalısın."}],
+ ipucu:["liste.append(\"peynir\") şeklinde iki ekleme yap.","Yazdırmak için: for urun in liste: ve içine print(\"-\", urun)",{t:"Kodun tamamlanmış hali:",k:`liste.append("peynir")\nliste.append("domates")\nprint("Listede", len(liste), "ürün var.")\nfor urun in liste:\n    print("-", urun)`}],
+ viz:"liste", ogrendin:"Liste oluşturdun, eleman ekledin ve listeyi for ile gezdin."},
+
+{b:4, ad:"Sınıf ortalaması", zor:"k",
+ hikaye:"Matematik öğretmeni sınavdan sonra sınıfın ortalamasını, en yüksek ve en düşük puanı hızlıca görmek istiyor.",
+ gorev:`<p>Puanlar listede hazır. Hesapla ve yazdır:</p><ul><li><code>ortalama</code> = toplam / öğrenci sayısı, 2 basamak: <code>Ortalama: 78.25</code></li><li><code>en_yuksek</code>: <code>En yüksek: 95</code></li><li><code>en_dusuk</code>: <code>En düşük: 54</code></li></ul>`,
+ bilgi:`Listeler için hazır fonksiyonlar: <code>sum(liste)</code> toplam, <code>len(liste)</code> eleman sayısı, <code>max(liste)</code> en büyük, <code>min(liste)</code> en küçük.`,
+ bas:`notlar = [78, 92, 65, 88, 71, 95, 54, 83]
+
+ortalama =
+en_yuksek =
+en_dusuk =
+
+print("Ortalama:", round(ortalama, 2))
+print("En yüksek:", en_yuksek)
+print("En düşük:", en_dusuk)
+`,
+ coz:`notlar = [78, 92, 65, 88, 71, 95, 54, 83]
+ortalama = sum(notlar) / len(notlar)
+en_yuksek = max(notlar)
+en_dusuk = min(notlar)
+print("Ortalama:", round(ortalama, 2))
+print("En yüksek:", en_yuksek)
+print("En düşük:", en_dusuk)`,
+ testler:[[]], degisken:["ortalama","en_yuksek","en_dusuk"], gerek:[{k:"call:len",m:"Öğrenci sayısını len() ile bulmalısın."},{k:"call:max",m:"En yüksek puan için max() kullanmalısın."},{k:"call:min",m:"En düşük puan için min() kullanmalısın."}],
+ ipucu:["Ortalama = sum(notlar) / len(notlar)","en_yuksek için max(notlar), en_dusuk için min(notlar) kullan.",{t:"Üç satır:",k:`ortalama = sum(notlar) / len(notlar)\nen_yuksek = max(notlar)\nen_dusuk = min(notlar)`}],
+ viz:"notlar", ogrendin:"Hazır liste fonksiyonlarıyla istatistik hesapladın. Listeye yeni not eklense de kod değişmeden çalışır."},
+
+{b:4, ad:"Haftalık hava durumu", zor:"o",
+ hikaye:"Okulun meteoroloji kulübü bir haftalık sıcaklık ölçümlerini analiz ediyor.",
+ gorev:`<p>İki liste hazır: günler ve sıcaklıklar. Hesapla:</p><ul><li><code>sicak_gun_sayisi</code>: 25 derecenin <b>üstündeki</b> gün sayısı (for + if ile say)</li><li><code>en_sicak_gun</code>: en yüksek sıcaklığın olduğu günün adı</li></ul><p>Çıktı: <code>25 derecenin üstündeki gün sayısı: 4</code> ve <code>En sıcak gün: Çar (31 derece)</code></p>`,
+ bilgi:`<b>index()</b> bir elemanın listedeki sırasını verir. Sıra <b>0'dan</b> başlar. İki liste aynı sıradaysa bir listeden bulduğun sırayı diğerinde kullanabilirsin.<pre>renkler = ["kırmızı", "mavi"]\nrenkler.index("mavi")   # 1\nrenkler[0]              # "kırmızı"</pre>`,
+ bas:`gunler = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+sicakliklar = [22, 27, 31, 26, 19, 24, 29]
+
+sicak_gun_sayisi = 0
+for s in sicakliklar:
+    # 25'ten büyükse say
+    pass
+
+en_yuksek = max(sicakliklar)
+sira = sicakliklar.index(en_yuksek)
+en_sicak_gun = ""   # gunler listesinden doğru günü al
+
+print("25 derecenin üstündeki gün sayısı:", sicak_gun_sayisi)
+print(f"En sıcak gün: {en_sicak_gun} ({en_yuksek} derece)")
+`,
+ coz:`gunler = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+sicakliklar = [22, 27, 31, 26, 19, 24, 29]
+sicak_gun_sayisi = 0
+for s in sicakliklar:
+    if s > 25:
+        sicak_gun_sayisi += 1
+en_yuksek = max(sicakliklar)
+sira = sicakliklar.index(en_yuksek)
+en_sicak_gun = gunler[sira]
+print("25 derecenin üstündeki gün sayısı:", sicak_gun_sayisi)
+print(f"En sıcak gün: {en_sicak_gun} ({en_yuksek} derece)")`,
+ testler:[[]], degisken:["sicak_gun_sayisi","en_sicak_gun"], gerek:[{k:"For",m:"Saymak için for kullanmalısın."},{k:"If",m:"Koşullu sayma için if kullanmalısın."}],
+ ipucu:["pass satırının yerine bir if yaz: s 25'ten büyükse sayacı 1 artır.","en_sicak_gun için gunler listesinden sira numaralı elemanı al: gunler[sira]",{t:"Değişecek satırlar:",k:`    if s > 25:\n        sicak_gun_sayisi += 1\n...\nen_sicak_gun = gunler[sira]`}],
+ viz:"hava", ogrendin:"İki listeyi sıra numarasıyla eşleştirdin ve koşullu sayma yaptın. Gerçek veri analizi tam olarak böyle yapılır."},
+
+{b:4, ad:"Kütüphane kaydı", zor:"o",
+ hikaye:"Okul kütüphanesine bağışlanan kitapları kaydeden bir program gerekiyor. Kitaplar alfabetik sırayla listelenmeli.",
+ gorev:`<p>Önce kaç kitap girileceğini al. Sonra döngüyle her kitap adını input ile alıp boş bir listeye ekle. Listeyi alfabetik sırala ve yazdır:</p><ul><li><code>Kitap sayısı: 3</code></li><li><code>1. Beyaz Diş</code></li><li><code>2. Martı</code> ...</li></ul>`,
+ bilgi:`Boş liste: <code>kitaplar = []</code>. <b>sorted(liste)</b> sıralanmış yeni bir liste döndürür; <b>liste.sort()</b> ise listenin kendisini sıralar. Sıra numarası için ayrı bir sayaç kullanabilirsin.`,
+ bas:`adet = int(input("Kaç kitap? "))
+kitaplar = []
+
+for i in range(adet):
+    kitap = input("Kitap adı: ")
+    # kitabı listeye ekle
+
+
+# listeyi sırala
+
+print("Kitap sayısı:", len(kitaplar))
+sira = 1
+for kitap in kitaplar:
+    print(f"{sira}. {kitap}")
+    # sıra numarasını artır
+
+`,
+ coz:`adet = int(input("Kaç kitap? "))
+kitaplar = []
+for i in range(adet):
+    kitap = input("Kitap adı: ")
+    kitaplar.append(kitap)
+kitaplar.sort()
+print("Kitap sayısı:", len(kitaplar))
+sira = 1
+for kitap in kitaplar:
+    print(f"{sira}. {kitap}")
+    sira += 1`,
+ testler:[["3","Simyacı","Beyaz Diş","Martı"],["4","Uçurtma Avcısı","Dönüşüm","Fareler ve İnsanlar","Hayvan Çiftliği"],["1","Sefiller"]],
+ gerek:[{k:"m:append",m:"Kitapları listeye append() ile eklemelisin."},{any:["call:sorted","m:sort"],m:"Listeyi sorted() veya sort() ile sıralamalısın."}],
+ ipucu:["Üç eksik var: ekleme (append), sıralama (sort) ve sayacı artırma.","kitaplar.append(kitap) döngünün içine; kitaplar.sort() döngüden sonra; sira += 1 ikinci döngünün içine.",{t:"Eksik satırlar:",k:`    kitaplar.append(kitap)\nkitaplar.sort()\n    sira += 1`}],
+ viz:"raf", ogrendin:"Boş bir listeyi kullanıcı girdileriyle doldurdun ve sıraladın. Kayıt tutan tüm uygulamalar bu mantıkla çalışır."},
+
+{b:4, ad:"Su içme takibi", zor:"z",
+ hikaye:"Sağlık kulübü öğrencilerin günde 8 bardak su içip içmediğini takip ediyor. Bir haftalık kayıt listede.",
+ gorev:`<p>Hedefe ulaşılmayan günlerin <b>gün numaralarını</b> (1'den başlayarak) yeni bir listede topla ve başarı oranını hesapla:</p><ul><li><code>Hedefe ulaşılmayan günler: [1, 3, 5, 6]</code></li><li><code>Başarı oranı: % 42.9</code></li></ul><p>Başarı oranı = hedefe ulaşılan gün / 7 x 100 (1 basamak yuvarlanmış)</p>`,
+ bilgi:`Listenin sıra numaralarıyla gezmek için <code>range(len(liste))</code> kullanılır. <code>liste[i]</code> i. elemanı verir. Gün numarası 1'den başladığı için <code>i + 1</code> eklenir.<pre>for i in range(len(liste)):\n    print(i + 1, liste[i])</pre>`,
+ bas:`gunluk = [6, 8, 5, 9, 7, 4, 8]
+hedef = 8
+eksik_gunler = []
+
+for i in range(len(gunluk)):
+    # hedefin altındaysa gün numarasını (i + 1) listeye ekle
+    pass
+
+basarili = len(gunluk) - len(eksik_gunler)
+oran =
+
+print("Hedefe ulaşılmayan günler:", eksik_gunler)
+print("Başarı oranı: %", oran)
+`,
+ coz:`gunluk = [6, 8, 5, 9, 7, 4, 8]
+hedef = 8
+eksik_gunler = []
+for i in range(len(gunluk)):
+    if gunluk[i] < hedef:
+        eksik_gunler.append(i + 1)
+basarili = len(gunluk) - len(eksik_gunler)
+oran = round(basarili / len(gunluk) * 100, 1)
+print("Hedefe ulaşılmayan günler:", eksik_gunler)
+print("Başarı oranı: %", oran)`,
+ testler:[[]], degisken:["eksik_gunler","oran"], gerek:[{k:"For",m:"for kullanmalısın."},{k:"m:append",m:"Gün numaralarını append() ile eklemelisin."},{k:"If",m:"if ile kontrol etmelisin."}],
+ ipucu:["Döngüde gunluk[i] değerini hedef ile karşılaştır. Küçükse i + 1'i eksik_gunler'e ekle.","oran = round(basarili / len(gunluk) * 100, 1)",{t:"Değişecek kısımlar:",k:`    if gunluk[i] < hedef:\n        eksik_gunler.append(i + 1)\n...\noran = round(basarili / len(gunluk) * 100, 1)`}],
+ viz:"su", ogrendin:"Bir listeyi süzerek koşula uyan elemanlardan yeni bir liste ürettin ve yüzde hesapladın."},
+
+/* ---------- BÖLÜM 6 ---------- */
+{b:5, ad:"Sabah anonsu", zor:"k",
+ hikaye:"Okulun sabah anons sistemi, her öğrenciyi adıyla selamlamak istiyor. Aynı işi tekrar tekrar yazmak yerine bir fonksiyon tanımla.",
+ gorev:`<p><code>selamla(ad)</code> fonksiyonunu tamamla. Fonksiyon <code>Günaydın Elif - iyi dersler!</code> yazmalı. Sonra fonksiyonu <b>Elif, Kerem ve Zeynep</b> için çağır.</p>`,
+ bilgi:`<b>def</b> ile fonksiyon tanımlanır. Parantez içindeki isim <b>parametredir</b>; fonksiyon çağrılırken verilen değeri alır. Fonksiyon, çağrılmadıkça çalışmaz.<pre>def kare_yaz(x):\n    print(x * x)\n\nkare_yaz(4)   # 16</pre>`,
+ bas:`def selamla(ad):
+    # Günaydın <ad> - iyi dersler! yazdır
+    pass
+
+selamla("Elif")
+# Kerem ve Zeynep için de çağır
+`,
+ coz:`def selamla(ad):
+    print("Günaydın", ad, "- iyi dersler!")
+
+selamla("Elif")
+selamla("Kerem")
+selamla("Zeynep")`,
+ testler:[[]], cagri:[["selamla",["Deniz"]]], gerek:[{k:"def:selamla",m:"selamla adında bir fonksiyon tanımlamalısın."},{k:"call:selamla",m:"selamla fonksiyonunu çağırmalısın."}],
+ ipucu:["pass satırının yerine print(\"Günaydın\", ad, \"- iyi dersler!\") yaz.","Fonksiyonu çağırmak için adını ve parantez içinde değeri yaz: selamla(\"Kerem\")",{t:"Tamamı:",k:`def selamla(ad):\n    print("Günaydın", ad, "- iyi dersler!")\n\nselamla("Elif")\nselamla("Kerem")\nselamla("Zeynep")`}],
+ viz:"anons", ogrendin:"İlk fonksiyonunu yazdın. Bir kez tanımlayıp istediğin kadar çağırabilirsin. Program, fonksiyonunu 'Deniz' ismiyle de ayrıca test etti."},
+
+{b:5, ad:"Sıcaklık dönüştürücü", zor:"o",
+ hikaye:"Okula gelen yabancı değişim öğrencisi sıcaklıkları Fahrenheit olarak biliyor. Bir dönüştürücü fonksiyon yaz.",
+ gorev:`<p><code>fahrenhayta_cevir(c)</code> fonksiyonu, Celsius değeri alıp Fahrenheit değerini <b>return</b> ile döndürsün ve sonucu 1 basamağa yuvarlasın.</p><p>Formül: F = C x 9 / 5 + 32</p><p>Döngü kısmı hazır; yalnızca fonksiyonu yaz.</p>`,
+ bilgi:`<b>return</b> fonksiyonun bir değer <b>geri vermesini</b> sağlar. print ekrana yazar ama değer döndürmez; return ile dönen değeri bir değişkene atayabilir veya başka hesaplarda kullanabilirsin.<pre>def iki_kati(x):\n    return x * 2\n\nsonuc = iki_kati(5)   # 10</pre>`,
+ bas:`def fahrenhayta_cevir(c):
+    # F = C * 9 / 5 + 32  (1 basamak yuvarla)
+    return 0
+
+for c in [-10, 0, 25, 37, 100]:
+    print(c, "°C =", fahrenhayta_cevir(c), "°F")
+`,
+ coz:`def fahrenhayta_cevir(c):
+    return round(c * 9 / 5 + 32, 1)
+
+for c in [-10, 0, 25, 37, 100]:
+    print(c, "°C =", fahrenhayta_cevir(c), "°F")`,
+ testler:[[]], cagri:[["fahrenhayta_cevir",[20]],["fahrenhayta_cevir",[-40]],["fahrenhayta_cevir",[36.6]]], gerek:[{k:"def:fahrenhayta_cevir",m:"fahrenhayta_cevir fonksiyonunu tanımlamalısın."},{k:"Return",m:"Sonucu return ile döndürmelisin."}],
+ ipucu:["return 0 satırı her zaman 0 döndürüyor. Bunun yerine formülü döndür.","return round(c * 9 / 5 + 32, 1)",{t:"Fonksiyon:",k:`def fahrenhayta_cevir(c):\n    return round(c * 9 / 5 + 32, 1)`}],
+ viz:"donustur", ogrendin:"return ile değer döndüren bir fonksiyon yazdın. Fonksiyonun 20, -40 ve 36.6 değerleriyle ayrıca test edildi."},
+
+{b:5, ad:"Taksi ücreti", zor:"o",
+ hikaye:"Şehirdeki taksimetre: açılış 40 TL, kilometre başı 25 TL. Ancak kısa yolculuklarda en az 100 TL (indi-bindi) ödeniyor.",
+ gorev:`<p><code>taksi_ucreti(km)</code> fonksiyonunu yaz:</p><ul><li>ücret = 40 + km x 25</li><li>ücret 100'den azsa ücret 100 olsun</li><li>ücreti <b>return</b> ile döndür</li></ul><p>Ana program km'yi alıp yazdırır: <code>Ödenecek ücret: 100 TL</code></p>`,
+ bilgi:`Fonksiyonun içinde if kullanabilirsin. Fonksiyonun içinde oluşturulan değişkenler (yerel değişken) yalnızca fonksiyonun içinde geçerlidir.`,
+ bas:`def taksi_ucreti(km):
+    ucret = 40 + km * 25
+    # en az 100 TL kuralını ekle
+
+    # ücreti döndür
+
+
+km = float(input("Kaç km? "))
+print("Ödenecek ücret:", round(taksi_ucreti(km), 2), "TL")
+`,
+ coz:`def taksi_ucreti(km):
+    ucret = 40 + km * 25
+    if ucret < 100:
+        ucret = 100
+    return ucret
+
+km = float(input("Kaç km? "))
+print("Ödenecek ücret:", round(taksi_ucreti(km), 2), "TL")`,
+ testler:[["2"],["10"],["3.4"],["0.5"]], cagri:[["taksi_ucreti",[0]],["taksi_ucreti",[1]],["taksi_ucreti",[2.4]],["taksi_ucreti",[12]]],
+ gerek:[{k:"def:taksi_ucreti",m:"taksi_ucreti fonksiyonunu tanımlamalısın."},{k:"Return",m:"Ücreti return ile döndürmelisin."},{k:"If",m:"En az 100 TL kuralı için if kullanmalısın."}],
+ ipucu:["Fonksiyon şu an hiçbir şey döndürmüyor (None). return ucret eklemelisin.","if ucret < 100: altında ucret = 100. En sonda return ucret (4 boşluk içeride).",{t:"Fonksiyonun içi:",k:`    ucret = 40 + km * 25\n    if ucret < 100:\n        ucret = 100\n    return ucret`}],
+ viz:"taksi", ogrendin:"Gerçek bir ücret tarifesini fonksiyona dönüştürdün. Fonksiyonun 0, 1, 2.4 ve 12 km için ayrıca test edildi."},
+
+{b:5, ad:"Güçlü şifre kontrolü", zor:"z",
+ hikaye:"Okulun yeni öğrenci portalı, zayıf şifrelere izin vermemek istiyor. Şifreyi puanlayan bir fonksiyon yaz.",
+ gorev:`<p><code>sifre_puani(sifre)</code> fonksiyonu 0-3 arası puan döndürsün. Her kural 1 puan:</p><ul><li>En az 8 karakter</li><li>En az bir rakam içeriyor (<code>k.isdigit()</code>)</li><li>En az bir büyük harf içeriyor (<code>k.isupper()</code>)</li></ul><p>Ana program puana göre <code>Güçlü</code> (3), <code>Orta</code> (2) veya <code>Zayıf</code> yazar.</p>`,
+ bilgi:`Bir metin (str) de for ile harf harf gezilebilir. <b>True/False</b> değerli değişkenlere bayrak (flag) denir.<pre>for harf in "Ali5":\n    if harf.isdigit():\n        print("rakam var")</pre>`,
+ bas:`def sifre_puani(sifre):
+    puan = 0
+    if len(sifre) >= 8:
+        puan += 1
+    rakam_var = False
+    buyuk_var = False
+    for k in sifre:
+        # k rakamsa rakam_var = True
+        # k büyük harfse buyuk_var = True
+        pass
+    # bayraklara göre puanı artır
+
+    return puan
+
+sifre = input("Şifre: ")
+p = sifre_puani(sifre)
+print("Şifre puanı:", p, "/ 3")
+if p == 3:
+    print("Seviye: Güçlü")
+elif p == 2:
+    print("Seviye: Orta")
+else:
+    print("Seviye: Zayıf")
+`,
+ coz:`def sifre_puani(sifre):
+    puan = 0
+    if len(sifre) >= 8:
+        puan += 1
+    rakam_var = False
+    buyuk_var = False
+    for k in sifre:
+        if k.isdigit():
+            rakam_var = True
+        if k.isupper():
+            buyuk_var = True
+    if rakam_var:
+        puan += 1
+    if buyuk_var:
+        puan += 1
+    return puan
+
+sifre = input("Şifre: ")
+p = sifre_puani(sifre)
+print("Şifre puanı:", p, "/ 3")
+if p == 3:
+    print("Seviye: Güçlü")
+elif p == 2:
+    print("Seviye: Orta")
+else:
+    print("Seviye: Zayıf")`,
+ testler:[["abc"],["Okul2026"],["merhaba123"],["GUNES"],["Ankara1923x"]], cagri:[["sifre_puani",["kisa"]],["sifre_puani",["UzunSifre"]],["sifre_puani",["12345678"]],["sifre_puani",["Ab1"]]],
+ gerek:[{k:"def:sifre_puani",m:"sifre_puani fonksiyonunu tanımlamalısın."},{k:"For",m:"Karakterleri gezmek için for kullanmalısın."},{k:"m:isdigit",m:"Rakam kontrolü için isdigit() kullanmalısın."},{k:"m:isupper",m:"Büyük harf kontrolü için isupper() kullanmalısın."}],
+ ipucu:["Döngüde iki ayrı if gerekir: biri isdigit, biri isupper için. Döngüden sonra her bayrak True ise puanı 1 artır.","if k.isdigit(): altında rakam_var = True. Döngüden sonra: if rakam_var: puan += 1",{t:"Döngü ve sonrası:",k:`    for k in sifre:\n        if k.isdigit():\n            rakam_var = True\n        if k.isupper():\n            buyuk_var = True\n    if rakam_var:\n        puan += 1\n    if buyuk_var:\n        puan += 1`}],
+ viz:"sifre", ogrendin:"Metni karakter karakter gezdin, bayrak değişkenleri kullandın ve bir güvenlik kuralını programladın."},
+
+{b:5, ad:"Final: Kantin sipariş sistemi", zor:"z",
+ hikaye:"Büyük proje! Kantin için sipariş programı yazıyorsun. Öğrenci ürünleri tek tek yazar, 'bitti' yazınca hesap çıkar. 50 TL ve üzeri siparişlerde %10 indirim var.",
+ gorev:`<p>1) <code>fiyat_bul(urun)</code>: ürün menüdeyse fiyatını, yoksa 0 döndürsün.</p><p>2) while döngüsünde ürün al; <code>bitti</code> gelince döngüden çık (<code>break</code>).</p><ul><li>Menüde varsa: toplama ekle, <code>Eklendi: tost - 25 TL</code></li><li>Yoksa: <code>Menüde yok: pizza</code></li></ul><p>3) Sonda: <code>Ara toplam</code>, <code>İndirim</code> (toplam 50 ve üzeriyse %10, değilse 0), <code>Ödenecek</code>.</p>`,
+ bilgi:`<code>while True:</code> sonsuza kadar döner; içinde <b>break</b> ile döngüden çıkılır. <code>x in liste</code> eleman listede varsa True verir.<pre>while True:\n    cevap = input()\n    if cevap == "çık":\n        break</pre>`,
+ bas:`urunler = ["tost", "ayran", "simit", "su", "kek"]
+fiyatlar = [25, 10, 15, 5, 20]
+
+def fiyat_bul(urun):
+    # ürün menüdeyse fiyatını döndür, değilse 0 döndür
+    return 0
+
+toplam = 0
+while True:
+    urun = input("Ürün (bitirmek için 'bitti'): ")
+    # 'bitti' ise döngüden çık
+
+    fiyat = fiyat_bul(urun)
+    # fiyat 0 ise "Menüde yok", değilse toplama ekle ve "Eklendi" yazdır
+
+
+# indirimi hesapla
+indirim = 0
+
+print("Ara toplam:", toplam, "TL")
+print("İndirim:", indirim, "TL")
+print("Ödenecek:", toplam - indirim, "TL")
+`,
+ coz:`urunler = ["tost", "ayran", "simit", "su", "kek"]
+fiyatlar = [25, 10, 15, 5, 20]
+
+def fiyat_bul(urun):
+    if urun in urunler:
+        return fiyatlar[urunler.index(urun)]
+    return 0
+
+toplam = 0
+while True:
+    urun = input("Ürün (bitirmek için 'bitti'): ")
+    if urun == "bitti":
+        break
+    fiyat = fiyat_bul(urun)
+    if fiyat == 0:
+        print("Menüde yok:", urun)
+    else:
+        toplam += fiyat
+        print("Eklendi:", urun, "-", fiyat, "TL")
+
+indirim = 0
+if toplam >= 50:
+    indirim = toplam * 0.1
+
+print("Ara toplam:", toplam, "TL")
+print("İndirim:", indirim, "TL")
+print("Ödenecek:", toplam - indirim, "TL")`,
+ testler:[["tost","ayran","pizza","simit","bitti"],["su","kek","bitti"],["bitti"],["tost","tost","kek","bitti"]], cagri:[["fiyat_bul",["kek"]],["fiyat_bul",["pizza"]],["fiyat_bul",["tost"]]],
+ gerek:[{k:"def:fiyat_bul",m:"fiyat_bul fonksiyonunu tanımlamalısın."},{k:"While",m:"Siparişleri almak için while kullanmalısın."},{k:"Return",m:"fiyat_bul return ile değer döndürmeli."}],
+ ipucu:["Üç parçayı sırayla yap: önce fiyat_bul, sonra döngü içi, en son indirim. Her adımda 'Çalıştır' ile dene.","fiyat_bul: if urun in urunler: return fiyatlar[urunler.index(urun)]. Döngü: if urun == \"bitti\": break",{t:"Döngünün içi:",k:`    if urun == "bitti":\n        break\n    fiyat = fiyat_bul(urun)\n    if fiyat == 0:\n        print("Menüde yok:", urun)\n    else:\n        toplam += fiyat\n        print("Eklendi:", urun, "-", fiyat, "TL")`}],
+ viz:"siparis", ogrendin:"Tebrikler! Liste, fonksiyon, while, break, if-elif-else ve biriktiriciyi tek bir gerçek uygulamada birleştirdin. Artık bir programcı gibi düşünüyorsun."}
+];
+
+/* ============================================================
+   YARDIMCILAR
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function toast(msg){
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+}
+const STAR = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="${on ? "#ffc83d" : "none"}" stroke="${on ? "#e0a200" : "currentColor"}" stroke-width="1.6" stroke-linejoin="round" opacity="${on ? 1 : .45}"/></svg>`;
+const LOCK = `<svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+const ZOR = {k:["k","Kolay"], o:["o","Orta"], z:["z","Zor"]};
+const isMobile = () => window.matchMedia("(max-width:719px)").matches;
+const cihaz = () => /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ? "mobil" : "masaustu";
+
+/* ============================================================
+   DURUM
+   ============================================================ */
+let user = LS.get("pa_user", null);
+let ilerleme = {};
+function ilerlemeYukle(){ ilerleme = user ? LS.get("pa_ilerleme_" + user.kod, {}) : {}; }
+function ilerlemeKaydet(){ if(user) LS.set("pa_ilerleme_" + user.kod, ilerleme); }
+function asamaDurum(i){
+  if(!ilerleme[i]) ilerleme[i] = {cozuldu:false, yildiz:0, deneme:0, calistir:0, ipucu:0, sure:0, kod:null, ilk:null, cozum:null};
+  return ilerleme[i];
+}
+function acikMi(i){ return !AYAR.SIRALI || i === 0 || (ilerleme[i-1] && ilerleme[i-1].cozuldu) || (ilerleme[i] && ilerleme[i].cozuldu); }
+
+/* ============================================================
+   VERİ GÖNDERİMİ (Google E-Tablolar)
+   ============================================================ */
+let kuyruk = LS.get("pa_kuyruk", []);
+function olay(tur, ek){
+  if(!user) return;
+  const a = cur != null ? ASAMALAR[cur] : null;
+  const d = cur != null ? asamaDurum(cur) : {};
+  const kayit = Object.assign({
+    zaman: new Date().toISOString(),
+    yerel_zaman: new Date().toLocaleString("tr-TR"),
+    katilimci_kodu: user.kod, ad: user.ad, sinif: user.sinif, cihaz: cihaz(),
+    asama_no: a ? cur + 1 : "", asama_adi: a ? a.ad : "", bolum: a ? a.b + 1 : "",
+    olay: tur, sonuc: "", hata_turu: "",
+    deneme_sayisi: d.deneme || 0, ipucu_sayisi: d.ipucu || 0, sure_sn: Math.round(d.sure || 0),
+    yildiz: d.yildiz || 0, kod: ""
+  }, ek || {});
+  if(kayit.kod) kayit.kod = String(kayit.kod).slice(0, AYAR.KOD_SINIR);
+  kuyruk.push(kayit);
+  if(kuyruk.length > 2000) kuyruk = kuyruk.slice(-2000);
+  LS.set("pa_kuyruk", kuyruk);
+  gonder();
+}
+let gonderiliyor = false;
+async function gonder(){
+  if(!AYAR.VERI_URL || gonderiliyor || !kuyruk.length || !navigator.onLine) return;
+  gonderiliyor = true;
+  const paket = kuyruk.slice(0, 40);
+  try{
+    await fetch(AYAR.VERI_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify(paket)});
+    kuyruk = kuyruk.slice(paket.length);
+    LS.set("pa_kuyruk", kuyruk);
+  }catch(e){ /* çevrimdışı: sonra tekrar dene */ }
+  gonderiliyor = false;
+  if(kuyruk.length) setTimeout(gonder, 1500);
+}
+setInterval(gonder, 30000);
+window.addEventListener("online", gonder);
+
+/* ============================================================
+   PYTHON (Pyodide)
+   ============================================================ */
+let py = null, pyHazir = false, pyHata = false;
+const refCache = {};
+function pyDurumGoster(){
+  const chip = $("#pyChip");
+  if(pyHazir){ chip.classList.add("hidden"); }
+  else if(pyHata){ chip.classList.remove("hidden"); chip.innerHTML = "Python yüklenemedi"; }
+  else if(user){ chip.classList.remove("hidden"); }
+  const mp = $("#mapPy");
+  if(mp) mp.textContent = pyHazir ? "Python hazır. Bir aşama seç ve başla." : pyHata ? "Python yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile." : "Python hazırlanıyor (ilk açılışta internet hızına göre 10-30 saniye sürebilir)...";
+  ["#runBtn","#checkBtn"].forEach(s => { const b = $(s); if(b) b.disabled = !pyHazir; });
+}
+async function pythonBaslat(){
+  pyDurumGoster();
+  let bekle = 0;
+  while(typeof loadPyodide === "undefined" && bekle < 600){ await new Promise(r => setTimeout(r, 100)); bekle++; }
+  if(typeof loadPyodide === "undefined"){ pyHata = true; pyDurumGoster(); return; }
+  try{
+    py = await loadPyodide();
+    py.runPython($("#harness").textContent);
+    pyHazir = true;
+  }catch(e){ console.error(e); pyHata = true; }
+  pyDurumGoster();
+  if(pyHazir && cur != null) beklenenGoster();
+}
+function pyCalistir(kod, girdiler, cagrilar){
+  const f = py.globals.get("_calistir");
+  const s = f(kod, JSON.stringify(girdiler || []), JSON.stringify(cagrilar || []));
+  f.destroy();
+  return JSON.parse(s);
+}
+function pyOzellik(kod){
+  const f = py.globals.get("_ozellikler");
+  const s = f(kod); f.destroy();
+  return new Set(JSON.parse(s));
+}
+function referans(i){
+  if(refCache[i]) return refCache[i];
+  const a = ASAMALAR[i];
+  const r = a.testler.map(t => pyCalistir(a.coz, t, a.cagri || []));
+  refCache[i] = r;
+  return r;
+}
+
+/* ============================================================
+   ÇIKTI KARŞILAŞTIRMA
+   ============================================================ */
+function satirlar(s){
+  const l = String(s).replace(/\r/g, "").split("\n").map(x => x.replace(/\s+$/, ""));
+  while(l.length && l[l.length-1] === "") l.pop();
+  return l;
+}
+function tokenler(satir){
+  return (satir.match(/-?\d+(?:\.\d+)?|[^\s\d]/g) || []).map(t => /^-?\d/.test(t) ? {n: parseFloat(t)} : {s: t.toLocaleLowerCase("tr")});
+}
+function satirEsit(a, b){
+  const x = tokenler(a), y = tokenler(b);
+  if(x.length !== y.length) return false;
+  for(let i = 0; i < x.length; i++){
+    if("n" in x[i] !== "n" in y[i]) return false;
+    if("n" in x[i]){ if(Math.abs(x[i].n - y[i].n) > 1e-6 * Math.max(1, Math.abs(y[i].n))) return false; }
+    else if(x[i].s !== y[i].s) return false;
+  }
+  return true;
+}
+function ciktiKarsilastir(ogr, ref){
+  const a = satirlar(ogr), b = satirlar(ref);
+  const n = Math.max(a.length, b.length);
+  for(let i = 0; i < n; i++){
+    if(a[i] === undefined || b[i] === undefined || !satirEsit(a[i], b[i])) return {esit:false, satir:i, a, b};
+  }
+  return {esit:true, a, b};
+}
+function degerEsit(x, y){
+  if(typeof x === "number" && typeof y === "number") return Math.abs(x - y) <= 1e-6 * Math.max(1, Math.abs(y));
+  if(Array.isArray(x) && Array.isArray(y)) return x.length === y.length && x.every((v, i) => degerEsit(v, y[i]));
+  if(x && y && typeof x === "object" && typeof y === "object"){
+    const k = Object.keys(y); return k.length === Object.keys(x).length && k.every(q => degerEsit(x[q], y[q]));
+  }
+  return x === y;
+}
+const goster = v => typeof v === "string" ? '"' + v + '"' : JSON.stringify(v);
+
+/* ============================================================
+   HATA AÇIKLAMALARI (Türkçe)
+   ============================================================ */
+function hataAcikla(e){
+  const m = e.msg || "";
+  let baslik = e.type, ac = "";
+  const T = {
+    SyntaxError:"Yazım hatası", IndentationError:"Girinti hatası", TabError:"Girinti hatası", NameError:"Tanımsız isim",
+    TypeError:"Tür hatası", ValueError:"Değer hatası", ZeroDivisionError:"Sıfıra bölme", IndexError:"Liste sırası hatası",
+    AttributeError:"Olmayan özellik", KeyError:"Anahtar hatası", EOFError:"Girdi yetersiz", Sonsuz:"Sonsuz döngü",
+    CokCikti:"Çok fazla çıktı", RecursionError:"Fonksiyon kendini çok çağırdı", UnboundLocalError:"Yerel değişken hatası"
+  };
+  baslik = (T[e.type] || e.type) + (e.type in T && e.type !== "Sonsuz" && e.type !== "CokCikti" ? " (" + e.type + ")" : "");
+  let r;
+  if(e.type === "Sonsuz") ac = "Programın çok uzun süre durmadan çalıştı ve güvenlik için durduruldu. Muhtemelen bir while döngüsünün koşulu hiç yanlış olmuyor. Döngü içinde koşuldaki değişkeni değiştirdiğinden emin ol.";
+  else if(e.type === "CokCikti") ac = "Programın çok fazla satır yazdırdı. Bir döngü beklenenden fazla dönüyor olabilir.";
+  else if(e.type === "EOFError") ac = "Programın, Girdiler kutusundaki satır sayısından daha fazla input() istedi. Girdiler kutusuna her satıra bir değer yaz veya gereksiz input() çağrılarını kaldır.";
+  else if(e.type === "IndentationError" || e.type === "TabError"){
+    if(/expected an indented block/.test(m)) ac = "':' ile biten satırdan (if, else, for, while, def) sonraki satır 4 boşluk içeriden başlamalı. Bloğun içi boş kalamaz.";
+    else if(/unexpected indent/.test(m)) ac = "Bu satır gereksiz yere içeriden başlıyor. Satır başındaki boşlukları kontrol et.";
+    else if(/unindent does not match/.test(m)) ac = "Bu satırın girintisi üstündeki bloklarla aynı hizada değil. Aynı bloktaki satırlar aynı sayıda boşlukla başlamalı.";
+    else ac = "Satır başındaki boşlukları kontrol et. Python'da bloklar 4 boşlukla içeriden yazılır.";
+  }
+  else if(e.type === "SyntaxError"){
+    if(/never closed/.test(m)) ac = "Açtığın bir parantez veya köşeli parantez kapanmamış.";
+    else if(/unterminated string|EOL while scanning/.test(m)) ac = "Bir metnin tırnağı kapanmamış. Metin \"...\" şeklinde iki tırnak arasında olmalı.";
+    else if(/expected ':'/.test(m)) ac = "if, elif, else, for, while ve def satırlarının sonuna iki nokta (:) koymalısın.";
+    else if(/invalid character/.test(m)) ac = "Kodda Python'un tanımadığı bir karakter var (örneğin yazım klavyesinden gelen eğik tırnak). Tırnakları düz \" ile yeniden yaz.";
+    else if(/Maybe you meant '==' or ':=' instead of '='/.test(m) || /cannot assign to/.test(m)) ac = "Karşılaştırma için == (iki eşittir) kullanmalısın. Tek = değer atamak içindir.";
+    else if(/Perhaps you forgot a comma/.test(m)) ac = "print() içinde metin ile değişken arasına virgül koymayı unutmuş olabilirsin.";
+    else if(/unmatched/.test(m)) ac = "Fazladan bir kapanış parantezi var.";
+    else if(/invalid syntax/.test(m) && e.text && /=\s*$/.test(e.text)) ac = "Bu satırda = işaretinin sağı boş kalmış. Bir değer veya işlem yazmalısın.";
+    else if(/invalid decimal literal/.test(m)) ac = "Değişken isimleri rakamla başlayamaz, ondalık ayırıcı virgül değil noktadır (12.5).";
+    else if(/'return' outside function/.test(m)) ac = "return yalnızca bir fonksiyonun (def) içinde kullanılabilir. Girintiyi kontrol et.";
+    else if(/'break' outside loop/.test(m)) ac = "break yalnızca bir döngünün içinde kullanılabilir. Girintiyi kontrol et.";
+    else ac = "Python bu satırı anlayamadı. Parantezleri, tırnakları, iki noktaları (:) ve yazımı kontrol et.";
+  }
+  else if(e.type === "NameError" && (r = m.match(/name '(.+?)' is not defined/))){
+    const ad = r[1];
+    if(ad === "___") ac = "___ yazan boşluğu doldurman gerekiyor.";
+    else if(/^(Print|PRINT|İnput|Input|INPUT|İnt|Int|prnt|pirnt|imput)$/.test(ad)) ac = "'" + ad + "' diye bir komut yok. Python büyük/küçük harfe duyarlıdır: print, input, int küçük harfle yazılır.";
+    else ac = "'" + ad + "' adında bir değişken ya da fonksiyon tanımlı değil. Önce ona değer atamalısın veya yazımını (büyük/küçük harf, Türkçe karakter) kontrol etmelisin. Metin yazmak istiyorsan tırnak içine al.";
+  }
+  else if(e.type === "TypeError"){
+    if(/can only concatenate str/.test(m)) ac = "Metin ile sayıyı + ile birleştiremezsin. print içinde virgül kullan veya sayıyı str() ile metne çevir.";
+    else if(/unsupported operand type\(s\).*'str'/.test(m) || /not supported between instances of 'str'/.test(m)) ac = "Metin (str) ile sayı arasında işlem yapılamaz. input() metin döndürür; sayıya çevirmek için int() veya float() kullan.";
+    else if(/can't multiply sequence by non-int of type 'float'/.test(m)) ac = "Bir metni ondalıklı sayıyla çarpmaya çalıştın. input() ile aldığın değeri float() ile sayıya çevir.";
+    else if(/NoneType/.test(m)) ac = "Bir fonksiyon değer döndürmedi (None). Fonksiyonun sonunda return kullandığından emin ol.";
+    else if(/missing \d+ required positional argument/.test(m)) ac = "Fonksiyonu çağırırken gereken değeri (parametreyi) vermedin.";
+    else if(/takes \d+ positional argument/.test(m)) ac = "Fonksiyona tanımında olduğundan fazla değer gönderdin.";
+    else if(/object is not callable/.test(m)) ac = "Bir değişkeni fonksiyon gibi çağırdın. Bir fonksiyonun adını (örneğin print, sum, max) değişken adı olarak kullanmış olabilirsin.";
+    else ac = "Uyumsuz türlerle işlem yapıldı. Değişkenlerin türlerini (sayı mı metin mi) kontrol et.";
+  }
+  else if(e.type === "ValueError"){
+    if(/invalid literal for int\(\)/.test(m)) ac = "int() bu değeri tam sayıya çeviremedi. Girilen değer ondalıklıysa float() kullan, harf içeriyorsa Girdiler kutusunu kontrol et.";
+    else if(/could not convert string to float/.test(m)) ac = "float() bu değeri sayıya çeviremedi. Ondalık ayırıcı nokta olmalı (12.5) ve sayı harf içermemeli.";
+    else if(/is not in list/.test(m)) ac = "index() ile aradığın eleman listede yok. Önce 'in' ile listede olup olmadığını kontrol et.";
+    else ac = "Fonksiyona uygun olmayan bir değer verildi.";
+  }
+  else if(e.type === "ZeroDivisionError") ac = "Bir sayıyı 0'a bölemezsin. Bölen değişkenin değerini kontrol et.";
+  else if(e.type === "IndexError") ac = "Listede olmayan bir sıraya erişmeye çalıştın. Sıra numaraları 0'dan başlar; 5 elemanlı listenin son sırası 4'tür.";
+  else if(e.type === "AttributeError" && (r = m.match(/'(\w+)' object has no attribute '(\w+)'/))) ac = "'" + r[1] + "' türünde '" + r[2] + "' diye bir özellik yok. Yazımı kontrol et (örneğin append, isdigit, isupper).";
+  else if(e.type === "UnboundLocalError") ac = "Fonksiyonun içinde, değer atamadan önce kullandığın bir değişken var.";
+  else if(e.type === "RecursionError") ac = "Bir fonksiyon kendini durmadan çağırıyor.";
+  else ac = "Programın çalışırken bir hata oluştu.";
+  return {baslik, ac};
+}
+
+/* ============================================================
+   EKRANLAR
+   ============================================================ */
+let cur = null;
+function ekran(ad){
+  ["#scrGiris","#scrHarita","#scrAsama"].forEach(s => $(s).classList.add("hidden"));
+  $(ad).classList.remove("hidden");
+  window.scrollTo(0, 0);
+  $("#userChip").classList.toggle("hidden", !user);
+  $("#menuBtn").classList.toggle("hidden", !user);
+  if(user) $("#userChip").textContent = user.ad;
+}
+
+/* --- Giriş --- */
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const ad = $("#fAd").value.trim(), kod = $("#fKod").value.trim().toUpperCase(), sinif = $("#fSinif").value.trim().toUpperCase();
+  if(!ad){ $("#fErr").textContent = "Lütfen adını veya rumuzunu yaz."; return; }
+  if(!kod){ $("#fErr").textContent = "Lütfen öğretmeninin verdiği katılımcı kodunu yaz."; return; }
+  if(!$("#fOnay").checked){ $("#fErr").textContent = "Devam etmek için onay kutusunu işaretlemelisin."; return; }
+  user = {ad, kod, sinif};
+  LS.set("pa_user", user);
+  ilerlemeYukle();
+  cur = null;
+  olay("giris");
+  haritaCiz(); ekran("#scrHarita"); pyDurumGoster();
+});
+
+/* --- Harita --- */
+function yildizHesapla(d){
+  if(d.ipucu === 0 && d.deneme <= 2) return 3;
+  if(d.ipucu <= 1 && d.deneme <= 5) return 2;
+  return 1;
+}
+function haritaCiz(){
+  const cozulen = ASAMALAR.filter((a, i) => ilerleme[i] && ilerleme[i].cozuldu).length;
+  const yildiz = ASAMALAR.reduce((t, a, i) => t + (ilerleme[i] && ilerleme[i].yildiz || 0), 0);
+  $("#mapHello").textContent = cozulen === ASAMALAR.length ? "Tebrikler " + user.ad + ", tüm aşamaları bitirdin!" : "Merhaba " + user.ad + ", hadi kodlayalım!";
+  $("#mapProg").style.width = (cozulen / ASAMALAR.length * 100) + "%";
+  $("#mapStats").innerHTML = `<span class="chip">${cozulen} / ${ASAMALAR.length} aşama</span><span class="chip">${yildiz} / ${ASAMALAR.length * 3} yıldız</span><span class="chip">Kod: ${esc(user.kod)}</span>`;
+  $("#sections").innerHTML = BOLUMLER.map((b, bi) => {
+    const list = ASAMALAR.map((a, i) => ({a, i})).filter(x => x.a.b === bi);
+    return `<section class="sec"><div class="sec-h"><div class="sec-ic" style="background:${b.renk}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b.ic}</svg></div><div><h2>Bölüm ${bi+1}: ${esc(b.ad)}</h2><p>${esc(b.ac)}</p></div></div>
+    <div class="tags">${b.kav.map(k => `<span>${esc(k)}</span>`).join("")}</div>
+    <div class="stages">${list.map(({a, i}) => {
+      const d = ilerleme[i] || {}; const acik = acikMi(i);
+      const cls = d.cozuldu ? "done" : acik ? "open" : "locked";
+      return `<button class="st ${cls}" data-i="${i}" ${acik ? "" : 'aria-disabled="true"'}>${acik ? "" : LOCK}<span class="n">Aşama ${i+1}</span><span class="t">${esc(a.ad)}</span><span class="lvl ${ZOR[a.zor][0]}">${ZOR[a.zor][1]}</span>${d.cozuldu ? `<span class="s">${STAR(d.yildiz>=1)+STAR(d.yildiz>=2)+STAR(d.yildiz>=3)}</span>` : ""}</button>`;
+    }).join("")}</div></section>`;
+  }).join("");
+}
+$("#sections").addEventListener("click", e => {
+  const b = e.target.closest(".st"); if(!b) return;
+  const i = +b.dataset.i;
+  if(!acikMi(i)){ toast("Bu aşamayı açmak için önceki aşamayı tamamla."); return; }
+  asamaAc(i);
+});
+
+/* --- Menü --- */
+$("#menuBtn").addEventListener("click", () => {
+  modal(`<h3>Menü</h3>
+   <p style="margin:0 0 10px;color:var(--mut);font-size:14px">${esc(user.ad)} · ${esc(user.kod)} · ${esc(user.sinif || "")}</p>
+   <div style="display:grid;gap:8px">
+    <button class="btn" data-m="harita">Aşama haritası</button>
+    <button class="btn" data-m="rapor">Raporumu göster / kopyala</button>
+    <button class="btn" data-m="cikis">Çıkış yap (başka öğrenci girecek)</button>
+    <button class="btn" data-m="kapat">Kapat</button>
+   </div>
+   <p style="font-size:13px;color:var(--mut);margin-top:12px">${AYAR.VERI_URL ? "Veri gönderimi açık. Bekleyen kayıt: " + kuyruk.length : "Veri gönderimi kapalı: kayıtlar bu cihazda saklanıyor."}</p>`, m => {
+    if(m === "harita"){ zamanKaydet(); cur = null; haritaCiz(); ekran("#scrHarita"); }
+    if(m === "rapor") raporGoster();
+    if(m === "cikis"){ zamanKaydet(); olay("cikis"); cur = null; user = null; LS.set("pa_user", null); $("#loginForm").reset(); $("#fErr").textContent = ""; ekran("#scrGiris"); pyDurumGoster(); }
+  });
+});
+function modal(html, cb){
+  const root = $("#modalRoot");
+  root.innerHTML = `<div class="modal" role="dialog" aria-modal="true"><div>${html}</div></div>`;
+  root.querySelector(".modal").addEventListener("click", e => {
+    if(e.target.classList.contains("modal")){ root.innerHTML = ""; return; }
+    const b = e.target.closest("[data-m]"); if(!b) return;
+    const m = b.dataset.m;
+    if(m !== "kopyala") root.innerHTML = "";
+    cb && cb(m, b);
+  });
+}
+function raporMetni(){
+  const satir = ASAMALAR.map((a, i) => {
+    const d = ilerleme[i] || {};
+    return [i+1, a.ad, d.cozuldu ? "çözüldü" : "-", d.yildiz || 0, d.deneme || 0, d.ipucu || 0, Math.round(d.sure || 0)].join("\t");
+  });
+  return ["Katılımcı: " + user.kod + " | " + user.ad + " | " + (user.sinif || ""), "Tarih: " + new Date().toLocaleString("tr-TR"), "", "No\tAşama\tDurum\tYıldız\tDeneme\tİpucu\tSüre(sn)"].concat(satir).join("\n");
+}
+function raporGoster(){
+  const txt = raporMetni();
+  modal(`<h3>İlerleme raporum</h3><p style="font-size:14px;color:var(--mut);margin:0 0 8px">Öğretmenin isterse bu metni kopyalayıp gönderebilirsin.</p><textarea readonly id="rapTxt">${esc(txt)}</textarea><div class="acts2"><button class="btn" data-m="kapat">Kapat</button><button class="btn br" data-m="kopyala">Kopyala</button></div>`, (m) => {
+    if(m === "kopyala"){
+      const ta = $("#rapTxt");
+      const ok = () => toast("Rapor kopyalandı.");
+      try{ navigator.clipboard.writeText(txt).then(ok, () => { ta.select(); try{ document.execCommand("copy"); ok(); }catch(e){ toast("Metni seçip elle kopyala."); } }); }
+      catch(e){ ta.select(); try{ document.execCommand("copy"); ok(); }catch(_){ toast("Metni seçip elle kopyala."); } }
+    }
+  });
+}
+
+/* ============================================================
+   EDİTÖR
+   ============================================================ */
+const ta = $("#code"), hl = $("#hl"), gut = $("#gut");
+const KW = new Set(["False","None","True","and","as","break","continue","def","del","elif","else","for","from","if","import","in","is","not","or","pass","return","while","with","lambda","global","try","except","finally","raise"]);
+const BI = new Set(["print","input","int","float","str","len","range","round","sum","max","min","sorted","abs","list","bool","type","enumerate"]);
+function vurgula(kod){
+  const re = /(#[^\n]*)|([fF]?"(?:[^"\\\n]|\\.)*"?|[fF]?'(?:[^'\\\n]|\\.)*'?)|(\b\d+(?:\.\d+)?\b)|([A-Za-z_\u00C0-\u024F][\w\u00C0-\u024F]*)/g;
+  let out = "", son = 0, m;
+  while((m = re.exec(kod))){
+    out += esc(kod.slice(son, m.index));
+    const t = m[0];
+    if(m[1]) out += `<span class="k-co">${esc(t)}</span>`;
+    else if(m[2]) out += `<span class="k-st">${esc(t)}</span>`;
+    else if(m[3]) out += `<span class="k-nu">${esc(t)}</span>`;
+    else if(KW.has(t)) out += `<span class="k-kw">${esc(t)}</span>`;
+    else if(BI.has(t)) out += `<span class="k-bi">${esc(t)}</span>`;
+    else if(kod[re.lastIndex] === "(") out += `<span class="k-fn">${esc(t)}</span>`;
+    else out += esc(t);
+    son = re.lastIndex;
+  }
+  return out + esc(kod.slice(son)) + "\n";
+}
+let hataSatiri = 0;
+function editorGuncelle(){
+  const v = ta.value;
+  hl.innerHTML = vurgula(v);
+  const n = v.split("\n").length;
+  let g = "";
+  for(let i = 1; i <= n; i++) g += `<div${i === hataSatiri ? ' class="bad"' : ""}>${i}</div>`;
+  gut.innerHTML = g;
+  ta.style.height = "auto";
+  ta.style.height = Math.max(180, ta.scrollHeight) + "px";
+  hl.style.transform = `translateX(${-ta.scrollLeft}px)`;
+}
+ta.addEventListener("scroll", () => { hl.style.transform = `translateX(${-ta.scrollLeft}px)`; });
+ta.addEventListener("focus", () => $("#ed").classList.add("focus"));
+ta.addEventListener("blur", () => $("#ed").classList.remove("focus"));
+
+// Geri al / yinele geçmişi
+let gecmis = [], gIndex = -1, gZaman = 0;
+function gecmisEkle(zorla){
+  const s = {v: ta.value, a: ta.selectionStart, b: ta.selectionEnd};
+  const now = Date.now();
+  if(gIndex >= 0 && gecmis[gIndex].v === s.v) return;
+  if(!zorla && now - gZaman < 700 && gIndex > 0){ gecmis[gIndex] = s; }
+  else { gecmis = gecmis.slice(0, gIndex + 1); gecmis.push(s); if(gecmis.length > 150) gecmis.shift(); gIndex = gecmis.length - 1; }
+  gZaman = now;
+}
+function gecmisGit(d){
+  const j = gIndex + d; if(j < 0 || j >= gecmis.length) return;
+  gIndex = j; const s = gecmis[j];
+  ta.value = s.v; ta.setSelectionRange(s.a, s.b); editorGuncelle(); kodKaydet();
+}
+function ekle(metin, imlecGeri){
+  ta.focus();
+  const a = ta.selectionStart, b = ta.selectionEnd;
+  let ok = false;
+  try{ ok = document.execCommand("insertText", false, metin); }catch(e){ ok = false; }
+  if(!ok || ta.value.slice(a, a + metin.length) !== metin){
+    ta.setRangeText(metin, a, b, "end");
+  }
+  if(imlecGeri){ const p = ta.selectionStart - imlecGeri; ta.setSelectionRange(p, p); }
+  editorGuncelle(); gecmisEkle(true); kodKaydet();
+}
+function satirBasi(){ const v = ta.value, p = ta.selectionStart; return v.lastIndexOf("\n", p - 1) + 1; }
+function girintiAzalt(){
+  const bas = satirBasi(); const v = ta.value;
+  let n = 0; while(n < 4 && v[bas + n] === " ") n++;
+  if(!n) return;
+  const p = ta.selectionStart;
+  ta.setSelectionRange(bas, bas + n);
+  ekle("");
+  const yeni = Math.max(bas, p - n); ta.setSelectionRange(yeni, yeni);
+}
+const TUSLAR = [
+  ["⇥", () => ekle("    "), "Girinti (4 boşluk)"], ["⇤", girintiAzalt, "Girintiyi azalt"],
+  ["( )", () => ekle("()", 1)], ['" "', () => ekle('""', 1)], [":", () => ekle(":")], ["=", () => ekle(" = ")], ["==", () => ekle(" == ")],
+  ["[ ]", () => ekle("[]", 1)], ["+", () => ekle(" + ")], ["-", () => ekle(" - ")], ["*", () => ekle(" * ")], ["/", () => ekle(" / ")],
+  ["%", () => ekle(" % ")], ["<", () => ekle(" < ")], [">", () => ekle(" > ")], [",", () => ekle(", ")], ["#", () => ekle("# ")],
+  ["print", () => ekle("print()", 1), null, "w"], ["input", () => ekle("input()", 1), null, "w"], ["int", () => ekle("int()", 1), null, "w"],
+  ["if", () => ekle("if :", 1), null, "w"], ["for", () => ekle("for  in :", 5), null, "w"],
+  ["↶", () => gecmisGit(-1), "Geri al"], ["↷", () => gecmisGit(1), "Yinele"]
+];
+$("#keys").innerHTML = TUSLAR.map((t, i) => `<button type="button" data-k="${i}" ${t[2] ? `aria-label="${esc(t[2])}" title="${esc(t[2])}"` : ""} class="${t[3] || ""}">${esc(t[0])}</button>`).join("");
+// pointerdown ile odak editörde kalır, telefonda klavye kapanmaz
+$("#keys").addEventListener("pointerdown", e => { if(e.target.closest("button")) e.preventDefault(); });
+$("#keys").addEventListener("mousedown", e => { if(e.target.closest("button")) e.preventDefault(); });
+$("#keys").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  TUSLAR[+b.dataset.k][1]();
+});
+
+ta.addEventListener("keydown", e => {
+  if(e.key === "Tab"){ e.preventDefault(); if(e.shiftKey) girintiAzalt(); else ekle("    "); }
+  else if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z"){ e.preventDefault(); gecmisGit(e.shiftKey ? 1 : -1); }
+  else if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y"){ e.preventDefault(); gecmisGit(1); }
+  else if((e.ctrlKey || e.metaKey) && e.key === "Enter"){ e.preventDefault(); kontrolEt(); }
+});
+const TIRNAK = /[\u201C\u201D\u201E\u201F\u2033\u00AB\u00BB]|[\u2018\u2019\u201A\u201B\u2032]|\u00A0|\t/g;
+ta.addEventListener("input", e => {
+  // Telefon klavyelerinin "akıllı tırnaklarını" ve sekmeleri düzelt
+  if(TIRNAK.test(ta.value)){
+    const p = ta.selectionStart;
+    let fark = 0;
+    const once = ta.value.slice(0, p);
+    const tabSay = (once.match(/\t/g) || []).length;
+    fark = tabSay * 3;
+    ta.value = ta.value.replace(TIRNAK, c => c === "\t" ? "    " : c === "\u00A0" ? " " : /[\u2018\u2019\u201A\u201B\u2032]/.test(c) ? "'" : '"');
+    ta.setSelectionRange(p + fark, p + fark);
+  }
+  TIRNAK.lastIndex = 0;
+  // Enter sonrası otomatik girinti
+  if(e.inputType === "insertLineBreak" || (e.inputType === "insertText" && e.data === null && ta.value[ta.selectionStart - 1] === "\n")){
+    const p = ta.selectionStart;
+    const v = ta.value;
+    const onceki = v.slice(v.lastIndexOf("\n", p - 2) + 1, p - 1);
+    let girinti = (onceki.match(/^ */) || [""])[0];
+    if(/:\s*(#.*)?$/.test(onceki)) girinti += "    ";
+    if(girinti){ ta.setRangeText(girinti, p, p, "end"); }
+  }
+  hataSatiri = 0;
+  editorGuncelle(); gecmisEkle(false); kodKaydet();
+});
+let kayitZ = null;
+function kodKaydet(){
+  if(cur == null) return;
+  clearTimeout(kayitZ);
+  kayitZ = setTimeout(() => { asamaDurum(cur).kod = ta.value; ilerlemeKaydet(); }, 400);
+}
+
+/* ============================================================
+   AŞAMA EKRANI
+   ============================================================ */
+let sonEtkilesim = Date.now(), girisZamani = 0;
+["pointerdown","keydown","input"].forEach(t => document.addEventListener(t, () => { sonEtkilesim = Date.now(); }, {passive:true}));
+setInterval(() => {
+  if(cur == null || document.hidden || !user) return;
+  if(Date.now() - sonEtkilesim < 120000){ const d = asamaDurum(cur); if(!d.cozuldu) d.sure = (d.sure || 0) + 5; ilerlemeKaydet(); }
+}, 5000);
+function zamanKaydet(){ ilerlemeKaydet(); }
+
+function girdiKullaniyor(a){ return a.testler.some(t => t.length > 0); }
+function asamaAc(i){
+  zamanKaydet();
+  cur = i;
+  const a = ASAMALAR[i], d = asamaDurum(i), b = BOLUMLER[a.b];
+  if(!d.ilk){ d.ilk = new Date().toISOString(); ilerlemeKaydet(); }
+  $("#stMeta").textContent = `Bölüm ${a.b+1} · Aşama ${i+1}/${ASAMALAR.length} · ${ZOR[a.zor][1]}`;
+  $("#stTitle").textContent = a.ad;
+  $("#stStory").textContent = a.hikaye;
+  $("#stTask").innerHTML = a.gorev;
+  $("#stLearn").innerHTML = "<b>Bilgi kartı</b><br>" + a.bilgi.replace(/<pre>([\s\S]*?)<\/pre>/g, (m, c) => "<pre>" + c + "</pre>");
+  ta.value = d.kod != null ? d.kod : a.bas;
+  hataSatiri = 0;
+  gecmis = []; gIndex = -1; gecmisEkle(true);
+  editorGuncelle();
+  const gk = girdiKullaniyor(a);
+  $("#inbox").classList.toggle("hidden", !gk);
+  $("#inputs").value = gk ? a.testler[0].join("\n") : "";
+  $("#cons").innerHTML = '<span class="dim">Çıktı burada görünecek. "Çalıştır" kodunu dener, "Kontrol et" görevi doğru yapıp yapmadığını test eder.</span>';
+  $("#fb").innerHTML = "";
+  ipuclariCiz();
+  vizPanel(d.cozuldu ? "cozuldu" : "bos");
+  $("#prevBtn").disabled = i === 0;
+  $("#nextBtn").disabled = i === ASAMALAR.length - 1 || !acikMi(i + 1);
+  cekmeceKapat();
+  $("#vtab").classList.toggle("hidden", !d.cozuldu);
+  ekran("#scrAsama");
+  beklenenGoster();
+  pyDurumGoster();
+  olay("asama_ac");
+}
+function beklenenGoster(){
+  if(cur == null) return;
+  const a = ASAMALAR[cur];
+  if(!pyHazir){ $("#stExpect").textContent = "Python hazırlanınca örnek çıktı burada görünecek."; return; }
+  try{
+    const r = referans(cur)[0];
+    const gk = girdiKullaniyor(a);
+    $("#expH").textContent = gk ? "Örnek: bu girdilerle beklenen çıktı" : "Beklenen çıktı";
+    let h = "";
+    if(gk) h += `<span class="in">Girdiler: ${esc(a.testler[0].join(" | "))}</span>\n\n`;
+    h += esc(satirlar(r.out).join("\n"));
+    $("#stExpect").innerHTML = h;
+  }catch(e){ console.error(e); }
+}
+function ipuclariCiz(){
+  const a = ASAMALAR[cur], d = asamaDurum(cur);
+  $("#stHints").innerHTML = a.ipucu.slice(0, d.ipucu).map((h, k) => {
+    const t = typeof h === "string" ? esc(h) : esc(h.t) + `<pre>${esc(h.k)}</pre>`;
+    return `<div class="hint"><b>İpucu ${k+1} / 3</b>${t}</div>`;
+  }).join("");
+  const hb = $("#hintBtn");
+  hb.innerHTML = hb.innerHTML.replace(/İpucu.*$/, d.ipucu >= 3 ? "İpucu yok" : `İpucu (${3 - d.ipucu})`);
+}
+$("#hintBtn").addEventListener("click", () => {
+  const d = asamaDurum(cur);
+  if(d.ipucu >= 3){ toast("Tüm ipuçlarını kullandın. Bilgi kartını tekrar oku!"); return; }
+  d.ipucu++; ilerlemeKaydet(); ipuclariCiz();
+  olay("ipucu", {sonuc: "ipucu_" + d.ipucu});
+  const h = $("#stHints").lastElementChild;
+  if(h){ h.classList.add("pop"); h.scrollIntoView({behavior:"smooth", block:"center"}); }
+});
+$("#resetBtn").addEventListener("click", () => {
+  modal(`<h3>Kodu sıfırla?</h3><p>Yazdığın kod silinip başlangıç kodu geri gelecek.</p><div class="acts2"><button class="btn" data-m="kapat">Vazgeç</button><button class="btn pri" data-m="evet">Sıfırla</button></div>`, m => {
+    if(m !== "evet") return;
+    ta.value = ASAMALAR[cur].bas; hataSatiri = 0; editorGuncelle(); gecmisEkle(true); kodKaydet();
+    olay("sifirla");
+  });
+});
+$("#backBtn").addEventListener("click", () => { zamanKaydet(); cur = null; haritaCiz(); ekran("#scrHarita"); });
+$("#prevBtn").addEventListener("click", () => { if(cur > 0) asamaAc(cur - 1); });
+$("#nextBtn").addEventListener("click", () => { if(cur < ASAMALAR.length - 1 && acikMi(cur + 1)) asamaAc(cur + 1); });
+
+function temizKod(){ return ta.value.replace(TIRNAK, c => c === "\t" ? "    " : c === "\u00A0" ? " " : /[\u2018\u2019\u201A\u201B\u2032]/.test(c) ? "'" : '"'); }
+function konsolYaz(r){
+  let h = "";
+  (r.parts || []).forEach(([t, s]) => {
+    if(t === "o") h += esc(s);
+    else if(t === "p") h += `<span class="dim">${esc(s)}</span>`;
+    else h += `<span class="in">${esc(s)}</span>`;
+  });
+  if(r.err){
+    const x = hataAcikla(r.err);
+    h += `${h && !h.endsWith("\n") ? "\n" : ""}<span class="er">${esc(x.baslik)}${r.err.line ? " - satır " + r.err.line : ""}</span>`;
+  }
+  if(!h) h = '<span class="dim">(Program hiçbir şey yazdırmadı.)</span>';
+  $("#cons").innerHTML = h;
+}
+function mesgul(on){
+  ["#runBtn","#checkBtn"].forEach(s => $(s).disabled = on || !pyHazir);
+}
+function sonraCalistir(fn){ mesgul(true); $("#cons").innerHTML = '<span class="dim">Çalışıyor...</span>'; setTimeout(() => { try{ fn(); } catch(e){ console.error(e); $("#cons").innerHTML = '<span class="er">Beklenmeyen bir sorun oldu. Sayfayı yenileyip tekrar dene.</span>'; } mesgul(false); }, 30); }
+
+$("#runBtn").addEventListener("click", () => {
+  if(!pyHazir) return;
+  sonraCalistir(() => {
+    const kod = temizKod();
+    const girdiler = $("#inputs").value.replace(/\r/g, "").split("\n");
+    while(girdiler.length && girdiler[girdiler.length-1] === "") girdiler.pop();
+    const r = pyCalistir(kod, girdikullan() ? girdiler : [], []);
+    hataSatiri = r.err ? r.err.line : 0; editorGuncelle();
+    konsolYaz(r);
+    const d = asamaDurum(cur); d.calistir = (d.calistir || 0) + 1; ilerlemeKaydet();
+    if(r.err){ hataKutusu(r.err); }
+    else $("#fb").innerHTML = r.left > 0 ? `<div class="fb info">Program, Girdiler kutusundaki ${r.left} değeri hiç okumadı.</div>` : "";
+    olay("calistir", {sonuc: r.err ? "hata" : "calisti", hata_turu: r.err ? r.err.type : "", kod});
+  });
+});
+function girdikullan(){ return !$("#inbox").classList.contains("hidden"); }
+function hataKutusu(err){
+  const x = hataAcikla(err);
+  let satir = "";
+  if(err.line){ const l = ta.value.split("\n")[err.line - 1]; if(l != null) satir = `<div class="diff" style="grid-template-columns:1fr"><div><b>Satır ${err.line}</b>${esc(l)}</div></div>`; }
+  $("#fb").innerHTML = `<div class="fb bad"><h4>${esc(x.baslik)}${err.line ? " · satır " + err.line : ""}</h4><div>${esc(x.ac)}</div>${satir}</div>`;
+}
+
+function kontrolEt(){
+  if(!pyHazir || cur == null) return;
+  sonraCalistir(() => {
+    const i = cur, a = ASAMALAR[i], d = asamaDurum(i);
+    const kod = temizKod();
+    const refs = referans(i);
+    d.deneme = (d.deneme || 0) + 1;
+    let sonuc = null;
+    let ilkR = null;
+    for(let t = 0; t < a.testler.length; t++){
+      const r = pyCalistir(kod, a.testler[t], a.cagri || []);
+      if(t === 0) ilkR = r;
+      const ref = refs[t];
+      if(r.err){
+        if(r.err.type === "EOFError") sonuc = {tur:"girdi", r, t};
+        else sonuc = {tur:"hata", r, t};
+        break;
+      }
+      const k = ciktiKarsilastir(r.out, ref.out);
+      if(!k.esit){ sonuc = {tur:"cikti", r, t, k}; break; }
+      for(const v of (a.degisken || [])){
+        if(!(v in r.vars)){ sonuc = {tur:"degiskenYok", v, r, t}; break; }
+        if(!degerEsit(r.vars[v], ref.vars[v])){ sonuc = {tur:"degiskenYanlis", v, r, t, beklenen: ref.vars[v]}; break; }
+      }
+      if(sonuc) break;
+      if(a.cagri){
+        for(let c = 0; c < a.cagri.length; c++){
+          const x = r.calls[c] || {e:"yok"}, y = ref.calls[c];
+          if(x.e || !degerEsit(x.v, y.v)){
+            if(a.cagri[c][0] === "selamla") continue; // yalnız yazdıran fonksiyon
+            sonuc = {tur:"fonksiyon", c, x, y, r, t}; break;
+          }
+        }
+        if(sonuc) break;
+      }
+    }
+    if(!sonuc){
+      const oz = pyOzellik(kod);
+      for(const g of (a.gerek || [])){
+        const var_ = g.any ? g.any.some(k => oz.has(k)) : oz.has(g.k);
+        if(!var_){ sonuc = {tur:"yapi", m:g.m}; break; }
+      }
+    }
+    // selamla fonksiyonu için: çağrı çıktı üretmeli
+    if(!sonuc && a.cagri && a.cagri[0][0] === "selamla"){
+      const f = py.globals.get("_calistir");
+      const s = JSON.parse(f(kod + "\nprint('---')\nselamla('Deniz')\n", "[]", "[]")); f.destroy();
+      const son = satirlar(s.out).pop() || "";
+      if(!satirEsit(son, "Günaydın Deniz - iyi dersler!")) sonuc = {tur:"yapi", m:"selamla fonksiyonu, kendisine verilen isimle selam vermeli. selamla(\"Deniz\") çağrıldığında 'Günaydın Deniz - iyi dersler!' yazmalı. İsmi fonksiyonun içine sabit yazmadığından emin ol."};
+    }
+    if(ilkR){ konsolYaz(ilkR); hataSatiri = ilkR.err ? ilkR.err.line : 0; }
+    else hataSatiri = 0;
+    editorGuncelle();
+    if(!sonuc){ basarili(i, kod, ilkR); return; }
+    ilerlemeKaydet();
+    geriBildirim(sonuc, a);
+    olay("kontrol", {sonuc:"yanlis_" + sonuc.tur, hata_turu: sonuc.r && sonuc.r.err ? sonuc.r.err.type : sonuc.tur, kod});
+  });
+}
+$("#checkBtn").addEventListener("click", kontrolEt);
+
+function geriBildirim(s, a){
+  const d = asamaDurum(cur);
+  const testBilgi = (t) => girdiKullaniyor(a) ? `<div style="font-size:14px;margin-top:4px">Test ${t+1}/${a.testler.length} · girdiler: <code>${esc(a.testler[t].join(" | "))}</code></div>` : "";
+  let h = "";
+  if(s.tur === "hata"){
+    if(s.t > 0){ konsolYaz(s.r); }
+    hataSatiri = s.r.err.line || 0; editorGuncelle();
+    const x = hataAcikla(s.r.err);
+    let satir = "";
+    if(s.r.err.line){ const l = ta.value.split("\n")[s.r.err.line - 1]; if(l != null) satir = `<div class="diff" style="grid-template-columns:1fr"><div><b>Satır ${s.r.err.line}</b>${esc(l)}</div></div>`; }
+    h = `<div class="fb bad"><h4>${esc(x.baslik)}${s.r.err.line ? " · satır " + s.r.err.line : ""}</h4>${testBilgi(s.t)}<div class="why">${esc(x.ac)}</div>${satir}</div>`;
+  } else if(s.tur === "girdi"){
+    h = `<div class="fb bad"><h4>Programın fazla input() istiyor</h4>${testBilgi(s.t)}<div class="why">Bu testte ${a.testler[s.t].length} değer var ama programın daha fazlasını okumaya çalıştı. input() satırlarını görevdekiyle karşılaştır.${/while\s+True/.test(ta.value) ? " while True döngüsünden 'bitti' gelince break ile çıkmayı unutma." : ""}</div></div>`;
+  } else if(s.tur === "cikti"){
+    const k = s.k;
+    const isaretle = (lines, idx) => lines.length ? lines.map((l, j) => j === idx ? `<mark>${esc(l) || " "}</mark>` : esc(l)).join("\n") : "(boş)";
+    let neden = "";
+    if(k.a.length < k.b.length && k.satir >= k.a.length) neden = `Çıktında eksik satır var: ${k.b.length} satır bekleniyordu, programın ${k.a.length} satır yazdı.`;
+    else if(k.a.length > k.b.length && k.satir >= k.b.length) neden = `Çıktında fazladan satır var: ${k.b.length} satır bekleniyordu, programın ${k.a.length} satır yazdı.`;
+    else neden = `${k.satir + 1}. satır farklı. Yazımı, sayıları ve hesaplamayı kontrol et.`;
+    if(s.r.left > 0) neden += ` Ayrıca programın ${s.r.left} girdiyi hiç okumadı.`;
+    h = `<div class="fb bad"><h4>Çıktı beklenenle aynı değil</h4>${testBilgi(s.t)}<div class="why">${esc(neden)}</div><div class="diff"><div><b>Beklenen</b>${isaretle(k.b, k.satir)}</div><div><b>Senin çıktın</b>${isaretle(k.a, k.satir)}</div></div></div>`;
+    if(s.t > 0) konsolYaz(s.r);
+  } else if(s.tur === "degiskenYok"){
+    h = `<div class="fb bad"><h4>Çıktı doğru ama bir değişken eksik</h4><div class="why"><code>${esc(s.v)}</code> adında bir değişken bulunamadı. Görevde istenen değişken adını aynen kullan.</div></div>`;
+  } else if(s.tur === "degiskenYanlis"){
+    h = `<div class="fb bad"><h4>Değişkenin değeri yanlış</h4><div class="why"><code>${esc(s.v)}</code> değişkeninin değeri <code>${esc(goster(s.r.vars[s.v]))}</code>, olması gereken <code>${esc(goster(s.beklenen))}</code>. Sonucu elle yazmak yerine hesaplattığından emin ol.</div></div>`;
+  } else if(s.tur === "fonksiyon"){
+    const c = a.cagri[s.c];
+    const cagri = `${c[0]}(${c[1].map(goster).join(", ")})`;
+    const al = s.x.e ? (s.x.e === "yok" ? "fonksiyon bulunamadı" : "hata: " + s.x.e) : goster(s.x.v);
+    h = `<div class="fb bad"><h4>Fonksiyon testi geçmedi</h4><div class="why">Program fonksiyonunu ayrıca test etti: <code>${esc(cagri)}</code> çağrısı <code>${esc(goster(s.y.v))}</code> döndürmeliydi, senin fonksiyonun <code>${esc(al)}</code> döndürdü.${s.x.v === null && !s.x.e ? " Fonksiyon bir şey döndürmüyor: return eklemeyi unutmuş olabilirsin." : ""}</div></div>`;
+  } else if(s.tur === "yapi"){
+    h = `<div class="fb bad"><h4>Çıktın doğru, ama bir şey eksik</h4><div class="why">${esc(s.m)}</div></div>`;
+  }
+  if(d.deneme >= 3 && d.ipucu < 3) h += `<div class="fb info">Takıldın mı? "İpucu" düğmesi sana yol gösterebilir.</div>`;
+  $("#fb").innerHTML = h;
+  $("#fb").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function basarili(i, kod, r){
+  const d = asamaDurum(i);
+  const ilkKez = !d.cozuldu;
+  if(ilkKez){
+    d.cozuldu = true; d.yildiz = yildizHesapla(d); d.cozum = new Date().toISOString();
+  }
+  d.kod = kod;
+  ilerlemeKaydet();
+  $("#fb").innerHTML = `<div class="fb ok pop"><h4>Harika, doğru çözdün!</h4><div>Programın ${ASAMALAR[i].testler.length > 1 ? ASAMALAR[i].testler.length + " farklı testin hepsini" : "testi"} geçti. ${isMobile() ? "Kodunun görseli sağdan açıldı." : "Kodunun görseli sağda."}</div></div>`;
+  vizPanel("yeni", r);
+  $("#vtab").classList.remove("hidden");
+  $("#nextBtn").disabled = i === ASAMALAR.length - 1;
+  if(isMobile()) cekmeceAc();
+  olay(ilkKez ? "basari" : "tekrar_basari", {sonuc:"dogru", kod});
+}
+
+/* ============================================================
+   GÖRSEL PANELİ
+   ============================================================ */
+function vizPanel(durum, r){
+  const i = cur, a = ASAMALAR[i], d = asamaDurum(i);
+  if(durum === "bos"){
+    $("#vizBody").innerHTML = `<div class="vizph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><p>Kodu doğru yazdığında burada kodunun görseli belirecek.</p></div>`;
+    return;
+  }
+  let svg = "";
+  try{
+    const ref = pyHazir ? referans(i)[0] : null;
+    const v = ref ? ref.vars : {};
+    const out = ref ? satirlar(ref.out) : [];
+    svg = VIZ[a.viz]({v, out, inp: a.testler[0]});
+  }catch(e){ console.error(e); svg = ""; }
+  const son = i === ASAMALAR.length - 1;
+  $("#vizBody").innerHTML = `<div class="won ${durum === "yeni" ? "pop" : ""}"><span class="s">${STAR(d.yildiz>=1)+STAR(d.yildiz>=2)+STAR(d.yildiz>=3)}</span><b>${d.yildiz} yıldız</b></div>
+   <div class="vizwrap ${durum === "yeni" ? "pop" : ""}">${svg || '<div class="vizph">Görsel hazırlanamadı.</div>'}</div>
+   <div class="vizexp"><b>Ne öğrendin?</b>${esc(a.ogrendin)}</div>
+   <div class="nextrow">${son ? `<button class="btn ok" id="vizNext">Haritaya dön</button>` : `<button class="btn ok" id="vizNext">Sonraki aşama</button>`}<button class="btn" id="vizMap">Aşama haritası</button></div>
+   <p style="font-size:13px;color:var(--mut)">Yıldızlar: 3 = ipucusuz ve en fazla 2 denemede, 2 = en fazla 1 ipucu ve 5 deneme, 1 = çözdün!</p>`;
+  $("#vizNext").addEventListener("click", () => { cekmeceKapat(); if(son){ cur = null; haritaCiz(); ekran("#scrHarita"); } else asamaAc(i + 1); });
+  $("#vizMap").addEventListener("click", () => { cekmeceKapat(); cur = null; haritaCiz(); ekran("#scrHarita"); });
+}
+function cekmeceAc(){ $("#gorsel").classList.add("show"); $("#shade").classList.remove("hidden"); }
+function cekmeceKapat(){ $("#gorsel").classList.remove("show"); $("#shade").classList.add("hidden"); }
+$("#vizClose").addEventListener("click", cekmeceKapat);
+$("#shade").addEventListener("click", cekmeceKapat);
+$("#vtab").addEventListener("click", () => { if(asamaDurum(cur).cozuldu){ vizPanel("cozuldu"); cekmeceAc(); } });
+// Kaydırarak kapatma
+let sx = null;
+$("#gorsel").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive:true});
+$("#gorsel").addEventListener("touchend", e => { if(sx != null && e.changedTouches[0].clientX - sx > 80) cekmeceKapat(); sx = null; }, {passive:true});
+
+/* ============================================================
+   GÖRSELLER (her aşama için)
+   ============================================================ */
+const F = 'font-family="Lexend,sans-serif"', M = 'font-family="JetBrains Mono,monospace"';
+const S = (w, h, ic) => `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" role="img">${ic}</svg>`;
+const num = (x, d) => { const n = Number(x); return isFinite(n) ? n : (d || 0); };
+const fmt = x => { const n = Number(x); if(!isFinite(n)) return String(x); return Number.isInteger(n) ? String(n) : String(Math.round(n * 100) / 100); };
+const T = (x, y, s, o) => `<text x="${x}" y="${y}" ${o || ""}>${esc(s)}</text>`;
+function fisCiz(baslik, kalemler, alt, renk){
+  const h = 90 + kalemler.length * 28 + alt.length * 30;
+  let y = 76, ic = "";
+  kalemler.forEach(k => { ic += T(40, y, k[0], `${M} font-size="15" fill="#14201f"`) + T(320, y, k[1], `${M} font-size="15" fill="#14201f" text-anchor="end"`); y += 28; });
+  ic += `<line x1="40" x2="320" y1="${y-10}" y2="${y-10}" stroke="#14201f" stroke-dasharray="4 4"/>`;
+  y += 14;
+  alt.forEach(k => { ic += T(40, y, k[0], `${F} font-weight="800" font-size="17" fill="${k[2] || "#14201f"}"`) + T(320, y, k[1], `${M} font-weight="700" font-size="17" fill="${k[2] || "#14201f"}" text-anchor="end"`); y += 30; });
+  let zig = ""; for(let x = 20; x < 340; x += 16) zig += `l8 10 8 -10 `;
+  return S(360, h + 20, `<rect width="360" height="${h+20}" fill="${renk || "#e7f3f1"}"/><path d="M20 14 H340 V${h} ${zig.replace(/l8 10 8 -10 /g, "")}" fill="none"/>
+   <path d="M20 14 H340 V${h} l-8 10 -8 -10 ${"l-8 10 -8 -10 ".repeat(19)} V14z" fill="#fff" stroke="#d0d7d5"/>
+   ${T(180, 46, baslik, `${F} font-weight="800" font-size="18" fill="#14201f" text-anchor="middle"`)}${ic}`);
+}
+function barlar(veri, o){
+  // veri: [{ad, v, renk}]
+  o = o || {};
+  const w = 360, satirH = o.h || 34, ust = o.ust || 44, h = ust + veri.length * satirH + (o.alt || 20);
+  const mx = Math.max(o.max || 0, ...veri.map(d => num(d.v)), 1);
+  let ic = `<rect width="${w}" height="${h}" fill="${o.zemin || "#f3f6f5"}"/>`;
+  if(o.baslik) ic += T(16, 28, o.baslik, `${F} font-weight="800" font-size="16" fill="#14201f"`);
+  const x0 = o.x0 || 70, bw = w - x0 - 60;
+  veri.forEach((d, k) => {
+    const y = ust + k * satirH;
+    const bwi = Math.max(2, num(d.v) / mx * bw);
+    ic += T(x0 - 8, y + satirH/2 + 5, d.ad, `${F} font-size="13" fill="#14201f" text-anchor="end"`);
+    ic += `<rect x="${x0}" y="${y + 5}" width="${bwi}" height="${satirH - 10}" rx="5" fill="${d.renk || "#0e7a82"}"/>`;
+    ic += T(x0 + bwi + 6, y + satirH/2 + 5, d.etiket != null ? d.etiket : fmt(d.v), `${M} font-size="12.5" fill="#14201f"`);
+  });
+  if(o.cizgi != null){
+    const x = x0 + o.cizgi / mx * bw;
+    ic += `<line x1="${x}" x2="${x}" y1="${ust - 6}" y2="${ust + veri.length * satirH}" stroke="#ff5a36" stroke-width="2.5" stroke-dasharray="5 4"/>` + T(x, ust - 10, o.cizgiAd || "", `${F} font-size="12" font-weight="700" fill="#c22f12" text-anchor="middle"`);
+  }
+  return S(w, h, ic);
+}
+const VIZ = {
+ tabela({out}){
+  const l1 = out[0] || "", l2 = out[1] || "";
+  let tente = ""; for(let k = 0; k < 9; k++) tente += `<path d="M${20 + k*36.7} 40 h36.7 v26 a18.35 18.35 0 0 1 -36.7 0z" fill="${k % 2 ? "#fff" : "#ff5a36"}"/>`;
+  return S(360, 300, `<rect width="360" height="300" fill="#bfe3e6"/><rect y="230" width="360" height="70" fill="#8a6d4f"/>
+   <rect x="20" y="20" width="330" height="22" fill="#0b5d63"/>${tente}
+   <rect x="34" y="96" width="292" height="86" rx="10" fill="#14201f" stroke="#ffc83d" stroke-width="4"/>
+   ${T(180, 130, l1, `${F} font-weight="800" font-size="16" fill="#ffc83d" text-anchor="middle"`)}
+   ${T(180, 160, l2, `${M} font-size="14" fill="#7fd1ff" text-anchor="middle"`)}
+   <rect x="50" y="190" width="260" height="56" fill="#f6efe2"/><rect x="62" y="200" width="70" height="46" fill="#ffc83d"/><rect x="146" y="200" width="70" height="46" fill="#b7e07a"/><rect x="230" y="200" width="70" height="46" fill="#ff8f70"/>
+   ${T(180, 286, "print() ile yazdırdığın iki satır tabelada!", `${F} font-size="13" fill="#fff" text-anchor="middle"`)}`);
+ },
+ etiket({v}){
+  const tag = (x, ad, fiyat, renk) => `<g transform="translate(${x} 70)"><line x1="60" y1="-50" x2="60" y2="0" stroke="#5b6866" stroke-width="2"/><path d="M0 20 L30 0 H150 V120 H30 L0 100 Z" fill="${renk}" transform="translate(-15 0) scale(.8 1)"/><circle cx="18" cy="60" r="6" fill="#fff"/>
+   ${T(60, 44, ad, `${F} font-weight="700" font-size="16" fill="#fff" text-anchor="middle"`)}${T(60, 86, fmt(fiyat) + " TL", `${F} font-weight="800" font-size="26" fill="#fff" text-anchor="middle"`)}</g>`;
+  return S(360, 240, `<rect width="360" height="240" fill="#fff7dd"/><rect x="0" y="14" width="360" height="8" fill="#8a6d4f"/>${tag(40, "TOST", v.tost, "#ff5a36")}${tag(200, "AYRAN", v.ayran, "#0e7a82")}
+   ${T(180, 222, "tost = " + fmt(v.tost) + "   ayran = " + fmt(v.ayran), `${M} font-size="14" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ fis({v}){ return fisCiz("KANTİN FİŞİ", [["Tost", fmt(v.tost) + " TL"], ["Ayran", fmt(v.ayran) + " TL"], ["Su", fmt(v.su) + " TL"]], [["TOPLAM", fmt(v.toplam) + " TL", "#0b5d63"]]); },
+ paraustu({v}){
+  let kalan = num(v.para_ustu); const bk = [200, 100, 50, 20, 10, 5, 1]; const p = [];
+  bk.forEach(b => { while(kalan >= b && p.length < 12){ p.push(b); kalan -= b; } });
+  const renk = {200:"#c9a0dc",100:"#7fd1ff",50:"#ff9f68",20:"#b7e07a",10:"#ff8f70",5:"#c3b091",1:"#ffd166"};
+  const para = p.map((b, k) => b >= 5 ? `<g transform="translate(${30 + k * 60} 230)"><rect width="100" height="52" rx="6" fill="${renk[b]}" stroke="#14201f" stroke-width="1.5" transform="rotate(${-6 + k*4} 50 26)"/>${T(50, 33, b + " TL", `${F} font-weight="800" font-size="16" fill="#14201f" text-anchor="middle" transform="rotate(${-6 + k*4} 50 26)"`)}</g>` : `<g transform="translate(${50 + k * 50} 256)"><circle r="20" fill="#ffd166" stroke="#a07800" stroke-width="2"/>${T(0, 5, "1", `${F} font-weight="800" font-size="14" fill="#5a4300" text-anchor="middle"`)}</g>`).join("");
+  return S(360, 310, `<rect width="360" height="310" fill="#e7f3f1"/>
+   <rect x="20" y="20" width="320" height="180" rx="14" fill="#fff" stroke="#d0d7d5"/>
+   ${T(40, 56, "Toplam", `${F} font-size="16" fill="#5b6866"`)}${T(320, 56, fmt(v.toplam) + " TL", `${M} font-size="17" fill="#14201f" text-anchor="end"`)}
+   ${T(40, 92, "Ödenen", `${F} font-size="16" fill="#5b6866"`)}${T(320, 92, fmt(v.odenen) + " TL", `${M} font-size="17" fill="#14201f" text-anchor="end"`)}
+   <line x1="40" x2="320" y1="112" y2="112" stroke="#14201f" stroke-dasharray="4 4"/>
+   ${T(40, 150, "PARA ÜSTÜ", `${F} font-weight="800" font-size="19" fill="#0b5d63"`)}${T(320, 150, fmt(v.para_ustu) + " TL", `${M} font-weight="700" font-size="22" fill="#0b5d63" text-anchor="end"`)}
+   ${T(40, 184, "odenen - toplam = para_ustu", `${M} font-size="13" fill="#5b6866"`)}${para}`);
+ },
+ tepsi({v}){
+  const tam = Math.min(num(v.tam_tepsi), 8), kal = num(v.kalan), kap = num(v.tepsi_kapasitesi, 6);
+  const tostCiz = (x, y) => `<rect x="${x}" y="${y}" width="22" height="16" rx="4" fill="#e7b26b" stroke="#a5702c"/><line x1="${x+3}" x2="${x+19}" y1="${y+8}" y2="${y+8}" stroke="#a5702c"/>`;
+  const tepsi = (x, y, n, dolu) => { let t = `<rect x="${x}" y="${y}" width="96" height="64" rx="10" fill="${dolu ? "#0e7a82" : "#ff5a36"}"/>`; for(let k = 0; k < n; k++) t += tostCiz(x + 8 + (k % 3) * 28, y + 10 + Math.floor(k / 3) * 24); return t; };
+  let ic = ""; const hepsi = tam + (kal > 0 ? 1 : 0);
+  for(let k = 0; k < hepsi; k++){ const x = 18 + (k % 3) * 112, y = 54 + Math.floor(k / 3) * 80; ic += tepsi(x, y, k < tam ? kap : kal, k < tam); }
+  const h = 54 + Math.ceil(hepsi / 3) * 80 + 60;
+  return S(360, h, `<rect width="360" height="${h}" fill="#fff7dd"/>${T(18, 32, num(v.ogrenci) + " tost, " + kap + "'lık tepsilere", `${F} font-weight="800" font-size="16" fill="#14201f"`)}${ic}
+   ${T(18, h - 34, "ogrenci // " + kap + " = " + tam + " tam tepsi (mavi)", `${M} font-size="13" fill="#0b5d63"`)}${T(18, h - 14, "ogrenci % " + kap + " = " + kal + " tost kaldı (turuncu)", `${M} font-size="13" fill="#c22f12"`)}`);
+ },
+ kart({v}){
+  return S(360, 230, `<rect width="360" height="230" fill="#dbe8f7"/><rect x="24" y="24" width="312" height="182" rx="16" fill="#fff" stroke="#2f6fb5" stroke-width="2"/>
+   <rect x="24" y="24" width="312" height="44" rx="16" fill="#2f6fb5"/><rect x="24" y="52" width="312" height="16" fill="#2f6fb5"/>
+   ${T(180, 53, "ÖĞRENCİ KÜTÜPHANE KARTI", `${F} font-weight="800" font-size="14" fill="#fff" text-anchor="middle"`)}
+   <rect x="44" y="86" width="84" height="100" rx="10" fill="#e8eef7"/><circle cx="86" cy="122" r="20" fill="#9db7dd"/><path d="M56 186 a30 26 0 0 1 60 0z" fill="#9db7dd"/>
+   ${T(146, 108, "Ad", `${F} font-size="12" fill="#5b6866"`)}${T(146, 132, v.ad, `${F} font-weight="800" font-size="20" fill="#14201f"`)}
+   ${T(146, 160, "Sınıf", `${F} font-size="12" fill="#5b6866"`)}${T(146, 182, v.sinif, `${F} font-weight="700" font-size="18" fill="#2f6fb5"`)}`);
+ },
+ pasta({v}){
+  const yas = Math.max(0, Math.min(num(v.yas), 24));
+  let mum = "";
+  for(let k = 0; k < yas; k++){ const x = 70 + (k % 12) * 19, y = 116 - Math.floor(k / 12) * 22; mum += `<rect x="${x}" y="${y}" width="7" height="26" rx="2" fill="${["#ff5a36","#7fd1ff","#b7e07a","#ffc83d"][k%4]}"/><path d="M${x+3.5} ${y-11} q5 6 0 9 q-5 -3 0 -9" fill="#ffb000"/>`; }
+  return S(360, 280, `<rect width="360" height="280" fill="#fde9e3"/>${mum}<rect x="50" y="140" width="260" height="70" rx="12" fill="#f6c6d8"/><rect x="50" y="140" width="260" height="22" rx="10" fill="#fff"/><rect x="36" y="206" width="288" height="14" rx="7" fill="#d0d7d5"/>
+   ${T(180, 192, String(num(v.yas)), `${F} font-weight="800" font-size="30" fill="#b4235a" text-anchor="middle"`)}
+   ${T(180, 252, "2026 - " + num(v.dogum_yili) + " = " + num(v.yas), `${M} font-size="16" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ manav({v}){
+  const kg = num(v.kg), dolu = Math.min(1, kg / 5);
+  return S(360, 280, `<rect width="360" height="280" fill="#eef6e3"/>
+   <rect x="40" y="170" width="160" height="16" rx="4" fill="#5b6866"/><rect x="110" y="186" width="20" height="40" fill="#5b6866"/><rect x="60" y="226" width="120" height="16" rx="4" fill="#5b6866"/>
+   <path d="M50 170 q70 -${30 + dolu * 40} 140 0z" fill="#ff5a36"/><circle cx="90" cy="${150 - dolu*12}" r="14" fill="#e8402a"/><circle cx="120" cy="${144 - dolu*16}" r="15" fill="#ff5a36"/><circle cx="150" cy="${150 - dolu*12}" r="13" fill="#e8402a"/>
+   <rect x="66" y="196" width="108" height="26" rx="5" fill="#14201f"/>${T(120, 214, kg + " kg", `${M} font-size="14" fill="#b7e07a" text-anchor="middle"`)}
+   <rect x="220" y="40" width="120" height="180" rx="12" fill="#fff" stroke="#d0d7d5"/>
+   ${T(280, 70, "Kilo fiyatı", `${F} font-size="12" fill="#5b6866" text-anchor="middle"`)}${T(280, 92, fmt(v.fiyat) + " TL", `${M} font-size="16" fill="#14201f" text-anchor="middle"`)}
+   ${T(280, 122, "x " + kg + " kg", `${M} font-size="14" fill="#5b6866" text-anchor="middle"`)}<line x1="236" x2="324" y1="138" y2="138" stroke="#14201f" stroke-dasharray="3 3"/>
+   ${T(280, 172, fmt(v.tutar) + " TL", `${F} font-weight="800" font-size="20" fill="#0b5d63" text-anchor="middle"`)}
+   ${T(180, 268, "tutar = fiyat * kg", `${M} font-size="14" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ indirim({v}){
+  return S(360, 260, `<rect width="360" height="260" fill="#ffe9e2"/>
+   <g transform="rotate(-6 180 120)"><path d="M60 60 L110 30 H310 V190 H110 L60 160Z" fill="#fff" stroke="#14201f" stroke-width="2"/><circle cx="92" cy="110" r="10" fill="#ffe9e2" stroke="#14201f" stroke-width="2"/>
+   ${T(210, 82, fmt(v.fiyat) + " TL", `${F} font-size="22" fill="#5b6866" text-anchor="middle" text-decoration="line-through"`)}<line x1="150" x2="270" y1="75" y2="75" stroke="#c22f12" stroke-width="3"/>
+   ${T(210, 140, fmt(v.yeni_fiyat) + " TL", `${F} font-weight="800" font-size="34" fill="#c22f12" text-anchor="middle"`)}
+   ${T(210, 172, "Kazancın: " + fmt(v.indirim) + " TL", `${F} font-size="14" fill="#14201f" text-anchor="middle"`)}</g>
+   <circle cx="300" cy="44" r="34" fill="#ff5a36"/>${T(300, 52, "%" + fmt(v.yuzde), `${F} font-weight="800" font-size="20" fill="#fff" text-anchor="middle"`)}
+   ${T(180, 244, "yeni_fiyat = fiyat - fiyat * yuzde / 100", `${M} font-size="12.5" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ fatura({v}){
+  const kwh = num(v.kwh), aci = Math.min(1, kwh / 400) * 180;
+  const r = 70, cx = 110, cy = 140, a = Math.PI - aci * Math.PI / 180;
+  const nx = cx + r * Math.cos(a), ny = cy - r * Math.sin(a);
+  return S(360, 280, `<rect width="360" height="280" fill="#fff7dd"/>
+   <path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="#d0d7d5" stroke-width="18"/>
+   <path d="M${cx-r} ${cy} A${r} ${r} 0 0 1 ${nx} ${ny}" fill="none" stroke="${kwh > 250 ? "#ff5a36" : kwh > 120 ? "#ffc83d" : "#1f8a4c"}" stroke-width="18"/>
+   <line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#14201f" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="#14201f"/>
+   ${T(cx, cy + 34, fmt(kwh) + " kWh", `${F} font-weight="800" font-size="18" fill="#14201f" text-anchor="middle"`)}
+   <rect x="200" y="30" width="146" height="210" rx="10" fill="#fff" stroke="#d0d7d5"/>${T(273, 58, "FATURA", `${F} font-weight="800" font-size="15" fill="#14201f" text-anchor="middle"`)}
+   ${T(212, 92, "Enerji", `${F} font-size="12" fill="#5b6866"`)}${T(334, 92, fmt(v.enerji_bedeli), `${M} font-size="13" fill="#14201f" text-anchor="end"`)}
+   ${T(212, 120, "KDV %20", `${F} font-size="12" fill="#5b6866"`)}${T(334, 120, fmt(v.kdv), `${M} font-size="13" fill="#14201f" text-anchor="end"`)}
+   <line x1="212" x2="334" y1="136" y2="136" stroke="#14201f" stroke-dasharray="3 3"/>${T(212, 166, "TOPLAM", `${F} font-weight="800" font-size="13" fill="#0b5d63"`)}${T(334, 166, fmt(v.toplam) + " TL", `${M} font-weight="700" font-size="14" fill="#0b5d63" text-anchor="end"`)}
+   ${T(273, 216, "Birim: 2.6 TL/kWh", `${F} font-size="11" fill="#5b6866" text-anchor="middle"`)}
+   ${T(110, 250, "Tüketim arttıkça ibre kızarır", `${F} font-size="12" fill="#5b6866" text-anchor="middle"`)}`);
+ },
+ termometre({v, out}){
+  const t = num(v.sicaklik), ates = t >= 37.5, h = Math.max(0, Math.min(1, (t - 35) / 7)) * 160;
+  return S(360, 280, `<rect width="360" height="280" fill="${ates ? "#ffe4dc" : "#e4f5ea"}"/>
+   <rect x="70" y="40" width="30" height="190" rx="15" fill="#fff" stroke="#14201f" stroke-width="2"/><circle cx="85" cy="236" r="24" fill="${ates ? "#e5391b" : "#1f8a4c"}" stroke="#14201f" stroke-width="2"/>
+   <rect x="78" y="${216 - h}" width="14" height="${h + 10}" fill="${ates ? "#e5391b" : "#1f8a4c"}"/>
+   <line x1="100" x2="116" y1="${216 - (37.5-35)/7*160}" y2="${216 - (37.5-35)/7*160}" stroke="#c22f12" stroke-width="2"/>${T(120, 216 - (37.5-35)/7*160 + 4, "37.5", `${M} font-size="12" fill="#c22f12"`)}
+   ${T(230, 110, fmt(t) + " °C", `${F} font-weight="800" font-size="36" fill="#14201f" text-anchor="middle"`)}
+   <rect x="150" y="140" width="190" height="64" rx="12" fill="#fff"/>${T(245, 168, ates ? "ATEŞ VAR" : "ATEŞ YOK", `${F} font-weight="800" font-size="17" fill="${ates ? "#c22f12" : "#1f8a4c"}" text-anchor="middle"`)}${T(245, 190, ates ? "if bloğu çalıştı" : "else bloğu çalıştı", `${M} font-size="12" fill="#5b6866" text-anchor="middle"`)}`);
+ },
+ otobus({v}){
+  const k = num(v.koltuk); let ic = "";
+  for(let n = 1; n <= 40; n++){
+    const sira = Math.ceil(n / 2) - 1, sag = n % 2 === 0;
+    const x = 60 + sira * 12.5 * 0 + (sag ? 200 : 80), y = 0;
+  }
+  // 2 sütun: sol (tek), sağ (çift), 10 sıra x 2 koltuk her yanda
+  for(let s = 0; s < 10; s++){
+    for(let c = 0; c < 4; c++){
+      const sol = c < 2; const n = s * 4 + c + 1;
+      // numaralandırma: sol tarafta tekler, sağ tarafta çiftler
+      const no = sol ? (s * 4 + (c === 0 ? 1 : 3)) : (s * 4 + (c === 2 ? 2 : 4));
+      const x = sol ? 40 + c * 34 : 190 + (c - 2) * 34, y = 60 + s * 21;
+      const sec = no === k;
+      ic += `<rect x="${x}" y="${y}" width="30" height="18" rx="4" fill="${sec ? "#ff5a36" : sol ? "#dbe8f7" : "#e4f5ea"}" stroke="${sec ? "#14201f" : "#9fb0ad"}"/>${T(x + 15, y + 13, no, `${M} font-size="10" fill="${sec ? "#fff" : "#14201f"}" text-anchor="middle"`)}`;
+    }
+  }
+  return S(360, 340, `<rect width="360" height="340" fill="#fff7dd"/><rect x="24" y="30" width="250" height="280" rx="26" fill="#fff" stroke="#14201f" stroke-width="2"/>
+   ${T(149, 50, "ŞOFÖR ÖNDE", `${F} font-size="11" fill="#5b6866" text-anchor="middle"`)}${ic}
+   ${T(80, 290, "SOL: tek", `${F} font-weight="700" font-size="12" fill="#2f6fb5" text-anchor="middle"`)}${T(224, 290, "SAĞ: çift", `${F} font-weight="700" font-size="12" fill="#1f8a4c" text-anchor="middle"`)}
+   ${T(316, 120, "Koltuk", `${F} font-size="12" fill="#5b6866" text-anchor="middle"`)}${T(316, 150, k, `${F} font-weight="800" font-size="28" fill="#ff5a36" text-anchor="middle"`)}
+   ${T(316, 180, k + " % 2", `${M} font-size="12" fill="#14201f" text-anchor="middle"`)}${T(316, 198, "= " + (k % 2), `${M} font-size="12" fill="#14201f" text-anchor="middle"`)}
+   ${T(180, 332, k % 2 === 0 ? "Kalan 0 → çift → sağ taraf" : "Kalan 1 → tek → sol taraf", `${F} font-size="13" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ lamba({v, out}){
+  const r = v.renk; const on = c => r === c;
+  return S(360, 300, `<rect width="360" height="300" fill="#dfe7ea"/><rect x="0" y="250" width="360" height="50" fill="#5b6866"/>${[0,1,2,3,4,5].map(k => `<rect x="${20 + k*60}" y="270" width="36" height="8" fill="#fff"/>`).join("")}
+   <rect x="160" y="190" width="14" height="70" fill="#14201f"/><rect x="122" y="20" width="90" height="180" rx="18" fill="#14201f"/>
+   <circle cx="167" cy="60" r="22" fill="${on("kırmızı") ? "#ff3b30" : "#4a2320"}"/><circle cx="167" cy="110" r="22" fill="${on("sarı") ? "#ffcc00" : "#4a4220"}"/><circle cx="167" cy="160" r="22" fill="${on("yeşil") ? "#34c759" : "#1f3d27"}"/>
+   <rect x="232" y="80" width="116" height="60" rx="12" fill="#fff"/>${T(290, 118, out[0] || "", `${F} font-weight="800" font-size="20" fill="#14201f" text-anchor="middle"`)}
+   ${T(70, 110, 'renk =', `${M} font-size="13" fill="#14201f" text-anchor="middle"`)}${T(70, 130, '"' + r + '"', `${M} font-size="13" fill="#0b5d63" text-anchor="middle"`)}`);
+ },
+ karne({v, out}){
+  const p = num(v.puan); const s = (out[0] || "").match(/(\d)\s*\((.+)\)/);
+  const not = s ? s[1] : "-", ad = s ? s[2] : (out[0] || "");
+  const renk = {"5":"#1f8a4c","4":"#2f6fb5","3":"#c08a00","2":"#c2410c","1":"#c22f12"}[not] || "#5b6866";
+  const aralik = [["85-100","5"],["70-84","4"],["60-69","3"],["50-59","2"],["0-49","1"]];
+  return S(360, 290, `<rect width="360" height="290" fill="#f3f6f5"/><rect x="20" y="20" width="320" height="250" rx="12" fill="#fff" stroke="#d0d7d5"/>
+   ${T(40, 52, "KARNE", `${F} font-weight="800" font-size="18" fill="#14201f"`)}${T(320, 52, "Puan: " + p, `${M} font-size="15" fill="#14201f" text-anchor="end"`)}
+   ${aralik.map((a, k) => `<rect x="40" y="${72 + k*34}" width="150" height="28" rx="6" fill="${a[1] === not ? renk : "#f3f6f5"}"/>${T(52, 91 + k*34, a[0], `${M} font-size="13" fill="${a[1] === not ? "#fff" : "#5b6866"}"`)}${T(176, 91 + k*34, a[1], `${F} font-weight="800" font-size="14" fill="${a[1] === not ? "#fff" : "#5b6866"}" text-anchor="end"`)}`).join("")}
+   <circle cx="262" cy="140" r="52" fill="${renk}"/>${T(262, 156, not, `${F} font-weight="800" font-size="46" fill="#fff" text-anchor="middle"`)}${T(262, 222, ad, `${F} font-weight="700" font-size="17" fill="${renk}" text-anchor="middle"`)}`);
+ },
+ plaka({v, out}){
+  const g = num(v.gun), p = num(v.plaka), ok = (g % 2) === (p % 2);
+  let tak = ""; for(let d = 1; d <= 31; d++){ const x = 24 + ((d-1) % 7) * 26, y = 70 + Math.floor((d-1) / 7) * 24; tak += `<rect x="${x}" y="${y}" width="22" height="20" rx="4" fill="${d === g ? "#ff5a36" : d % 2 ? "#dbe8f7" : "#e4f5ea"}"/>${T(x+11, y+14, d, `${M} font-size="10" fill="${d === g ? "#fff" : "#14201f"}" text-anchor="middle"`)}`; }
+  return S(360, 300, `<rect width="360" height="300" fill="#f3f6f5"/>${T(24, 50, "Ayın günü: " + g + (g % 2 ? " (tek)" : " (çift)"), `${F} font-weight="700" font-size="14" fill="#14201f"`)}${tak}
+   <rect x="214" y="70" width="130" height="40" rx="6" fill="#fff" stroke="#14201f" stroke-width="2"/><rect x="214" y="70" width="20" height="40" rx="4" fill="#2f6fb5"/>${T(224, 96, "TR", `${F} font-size="8" fill="#fff" text-anchor="middle"`)}
+   ${T(290, 98, "34 ABC 12" + p, `${M} font-weight="700" font-size="14" fill="#14201f" text-anchor="middle"`)}${T(279, 130, "son rakam " + p + (p % 2 ? " (tek)" : " (çift)"), `${F} font-size="12" fill="#5b6866" text-anchor="middle"`)}
+   <rect x="214" y="150" width="130" height="80" rx="14" fill="${ok ? "#1f8a4c" : "#c22f12"}"/>
+   ${ok ? `<path d="M240 168 h54 l14 18 v14 h-82 v-14z" fill="#fff"/><circle cx="250" cy="204" r="7" fill="#14201f"/><circle cx="296" cy="204" r="7" fill="#14201f"/>` : `<rect x="236" y="166" width="86" height="36" rx="6" fill="#fff"/><rect x="242" y="172" width="16" height="12" fill="#2f6fb5"/><rect x="262" y="172" width="16" height="12" fill="#2f6fb5"/><rect x="282" y="172" width="16" height="12" fill="#2f6fb5"/><rect x="302" y="172" width="16" height="12" fill="#2f6fb5"/><circle cx="252" cy="206" r="6" fill="#14201f"/><circle cx="306" cy="206" r="6" fill="#14201f"/>`}
+   ${T(279, 224, ok ? "ARABA" : "OTOBÜS", `${F} font-weight="800" font-size="11" fill="#fff" text-anchor="middle"`)}
+   ${T(180, 266, ok ? "Gün ve plaka aynı türde → çıkabilir" : "Gün ve plaka farklı türde → toplu taşıma", `${F} font-size="13" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ sayac({out}){
+  const say = out.filter(l => /^\d+$/.test(l.trim()));
+  return S(360, 230, `<rect width="360" height="230" fill="#efe9fb"/>${say.map((n, k) => `<circle cx="${44 + k*68}" cy="80" r="28" fill="${["#ff5a36","#ff8f70","#ffc83d","#b7e07a","#1f8a4c"][k % 5]}"/>${T(44 + k*68, 92, n, `${F} font-weight="800" font-size="30" fill="#fff" text-anchor="middle"`)}`).join("")}
+   ${say.slice(0, -1).map((n, k) => `<path d="M${74 + k*68} 80 h8" stroke="#7c3aed" stroke-width="3"/>`).join("")}
+   <rect x="30" y="134" width="300" height="50" rx="12" fill="#7c3aed"/>${T(180, 166, out[out.length-1] || "", `${F} font-weight="800" font-size="16" fill="#fff" text-anchor="middle"`)}
+   ${T(180, 214, "range(5, 0, -1) → 5 4 3 2 1  (" + say.length + " tur)", `${M} font-size="13" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ pazar({v, out}){
+  const f = num(v.fiyat); const d = []; for(let k = 1; k <= 10; k++) d.push({ad: k + " kg", v: k * f, etiket: k * f + " TL", renk: k % 2 ? "#7c3aed" : "#a07cf0"});
+  return barlar(d, {baslik: "Kilo fiyatı " + f + " TL - döngünün 10 turu", h: 24, max: 10 * f * 1.12, zemin:"#efe9fb"});
+ },
+ kumbara({v, out}){
+  const n = num(v.hafta_sayisi), hf = num(v.haftalik, 75); const d = [];
+  for(let k = 1; k <= Math.min(n, 12); k++) d.push({ad: "Hafta " + k, v: k * hf, etiket: k * hf + " TL", renk: k === n ? "#ffc83d" : "#7c3aed"});
+  const bar = barlar(d, {baslik: "Kumbaradaki para her hafta büyüyor", h: 28, max: n * hf * 1.25, zemin:"#efe9fb", x0: 80});
+  return bar + S(360, 120, `<rect width="360" height="120" fill="#efe9fb"/><path d="M60 40 q0 -26 60 -26 h40 q60 0 60 26 v40 q0 22 -60 22 h-40 q-60 0 -60 -22z" fill="#f6a5c0"/><rect x="118" y="14" width="44" height="6" rx="3" fill="#b4235a"/><circle cx="196" cy="44" r="4" fill="#14201f"/>${T(140, 72, num(v.birikim) + " TL", `${F} font-weight="800" font-size="20" fill="#14201f" text-anchor="middle"`)}${T(240, 60, "birikim += " + hf, `${M} font-size="13" fill="#7c3aed"`)}${T(240, 80, n + " tur döndü", `${M} font-size="13" fill="#7c3aed"`)}`);
+ },
+ adim({inp, v}){
+  const g = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+  const d = inp.map((x, k) => ({ad: g[k], v: num(x), renk: num(x) >= 10000 ? "#1f8a4c" : "#9fb0ad"}));
+  return barlar(d, {baslik: "Ortalama " + num(v.ortalama) + " adım · hedef " + num(v.hedef_gun) + " gün tuttu", h: 30, max: Math.max(...d.map(x => x.v), 10000) * 1.2, cizgi: 10000, cizgiAd: "hedef 10000", zemin:"#efe9fb", ust: 56});
+ },
+ bisiklet({v}){
+  const f = num(v.fiyat), a = num(v.aylik), n = Math.min(num(v.ay), 24);
+  let ic = ""; const w = 300 / Math.max(n, 1);
+  for(let k = 1; k <= n; k++){ const tut = Math.min(k * a, f * 1.3), hh = tut / (f * 1.3) * 130; ic += `<rect x="${32 + (k-1)*w}" y="${200 - hh}" width="${w - 4}" height="${hh}" rx="3" fill="${k * a >= f ? "#1f8a4c" : "#7c3aed"}"/>${n <= 12 ? T(32 + (k-1)*w + (w-4)/2, 216, k, `${M} font-size="10" fill="#14201f" text-anchor="middle"`) : ""}`; }
+  const hy = 200 - f / (f * 1.3) * 130;
+  return S(360, 300, `<rect width="360" height="300" fill="#efe9fb"/>${T(20, 30, "while birikim < fiyat: (" + n + " tur)", `${M} font-size="13" fill="#14201f"`)}${ic}
+   <line x1="28" x2="336" y1="${hy}" y2="${hy}" stroke="#ff5a36" stroke-width="2.5" stroke-dasharray="6 4"/>${T(336, hy - 6, "fiyat " + f + " TL", `${F} font-weight="700" font-size="12" fill="#c22f12" text-anchor="end"`)}
+   ${T(180, 236, "ay", `${F} font-size="11" fill="#5b6866" text-anchor="middle"`)}
+   <g transform="translate(110 244)" stroke="#14201f" stroke-width="3" fill="none"><circle cx="20" cy="30" r="16"/><circle cx="110" cy="30" r="16"/><path d="M20 30 L50 6 H90 L110 30 M50 6 L65 30 H20 M90 6 L85 -4 H96 M65 30 L82 6"/></g>`);
+ },
+ liste({v}){
+  const l = Array.isArray(v.liste) ? v.liste : [];
+  const h = 80 + l.length * 36 + 30;
+  return S(360, h, `<rect width="360" height="${h}" fill="#e3f2f0"/><rect x="50" y="20" width="260" height="${h - 40}" rx="10" fill="#fffef6" stroke="#d0d7d5"/>
+   <line x1="90" x2="90" y1="20" y2="${h - 20}" stroke="#ff8f70"/>${T(180, 52, "ALIŞVERİŞ LİSTESİ", `${F} font-weight="800" font-size="15" fill="#14201f" text-anchor="middle"`)}
+   ${l.map((x, k) => `<line x1="50" x2="310" y1="${86 + k*36}" y2="${86 + k*36}" stroke="#cfe3f1"/>${T(70, 82 + k*36, k, `${M} font-size="11" fill="#9fb0ad" text-anchor="middle"`)}${T(104, 82 + k*36, x, `${F} font-size="16" fill="${k >= 3 ? "#0f766e" : "#14201f"}" ${k >= 3 ? 'font-weight="800"' : ""}`)}${k >= 3 ? T(296, 82 + k*36, "append", `${M} font-size="11" fill="#0f766e" text-anchor="end"`) : ""}`).join("")}
+   ${T(180, h - 28, "len(liste) = " + l.length + "  ·  sıra numaraları 0'dan başlar", `${M} font-size="11" fill="#5b6866" text-anchor="middle"`)}`);
+ },
+ notlar({v}){
+  const n = Array.isArray(v.notlar) ? v.notlar : [];
+  const d = n.map((x, k) => ({ad: "Öğr. " + (k+1), v: x, renk: x === v.en_yuksek ? "#1f8a4c" : x === v.en_dusuk ? "#c22f12" : "#0f766e"}));
+  return barlar(d, {baslik: "Ortalama " + fmt(v.ortalama) + " · en yüksek yeşil, en düşük kırmızı", h: 28, max: 100, cizgi: num(v.ortalama), cizgiAd: "ort. " + fmt(v.ortalama), ust: 60, zemin:"#e3f2f0"});
+ },
+ hava({v}){
+  const g = v.gunler || [], s = v.sicakliklar || [];
+  const mx = 40, w = 360, h = 300; let ic = "";
+  s.forEach((t, k) => { const x = 30 + k * 46, hh = t / mx * 180; const sc = t > 25; ic += `<rect x="${x}" y="${230 - hh}" width="34" height="${hh}" rx="6" fill="${t === v.en_yuksek ? "#ff5a36" : sc ? "#ffc83d" : "#7fd1ff"}"/>${T(x + 17, 222 - hh, t + "°", `${M} font-size="12" fill="#14201f" text-anchor="middle"`)}${T(x + 17, 250, g[k], `${F} font-size="12" fill="#14201f" text-anchor="middle"`)}`; });
+  const y25 = 230 - 25 / mx * 180;
+  return S(w, h, `<rect width="${w}" height="${h}" fill="#e3f2f0"/>${T(16, 28, "En sıcak gün: " + v.en_sicak_gun + " · 25° üstü: " + v.sicak_gun_sayisi + " gün", `${F} font-weight="800" font-size="14" fill="#14201f"`)}${ic}
+   <line x1="24" x2="352" y1="${y25}" y2="${y25}" stroke="#c22f12" stroke-width="2" stroke-dasharray="5 4"/>${T(352, y25 - 5, "25°", `${M} font-size="11" fill="#c22f12" text-anchor="end"`)}
+   ${T(180, 282, "gunler[" + v.sira + "] = \"" + v.en_sicak_gun + "\"", `${M} font-size="13" fill="#0f766e" text-anchor="middle"`)}`);
+ },
+ raf({v}){
+  const k = Array.isArray(v.kitaplar) ? v.kitaplar : [];
+  const renk = ["#b4235a","#2f6fb5","#0f766e","#c2410c","#7c3aed","#c08a00"];
+  let ic = ""; let x = 30;
+  k.forEach((ad, i) => { const w = Math.min(60, Math.max(42, 300 / Math.max(k.length, 1) - 6)); const hh = 150 + (i % 3) * 14; ic += `<rect x="${x}" y="${220 - hh}" width="${w}" height="${hh}" rx="4" fill="${renk[i % renk.length]}"/><text transform="translate(${x + w/2 + 5} ${210}) rotate(-90)" ${F} font-weight="700" font-size="13" fill="#fff">${esc(String(ad).slice(0, 20))}</text>${T(x + w/2, 240, i + 1, `${M} font-size="12" fill="#14201f" text-anchor="middle"`)}`; x += w + 8; });
+  return S(360, 280, `<rect width="360" height="280" fill="#f6efe2"/><rect x="16" y="220" width="328" height="10" fill="#8a6d4f"/>${ic}${T(180, 268, "sort() ile alfabetik sıra (A → Z)", `${F} font-size="13" fill="#14201f" text-anchor="middle"`)}`);
+ },
+ su({v}){
+  const g = Array.isArray(v.gunluk) ? v.gunluk : [], hd = num(v.hedef, 8), ek = v.eksik_gunler || [];
+  const gn = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+  let ic = "";
+  g.forEach((x, k) => { const cx = 30 + k * 46; const dol = Math.min(1, x / hd); const eksik = ek.indexOf(k + 1) >= 0;
+    ic += `<path d="M${cx} 60 h34 l-4 120 h-26z" fill="#fff" stroke="${eksik ? "#c22f12" : "#0f766e"}" stroke-width="2"/><path d="M${cx + 4 * (1 - dol) + 0.5} ${180 - dol * 118} h${33 - 8*(1-dol)} l${-3.5*dol} ${dol * 118} h-26z" fill="#7fd1ff"/>${T(cx + 17, 200, x + "/" + hd, `${M} font-size="11" fill="#14201f" text-anchor="middle"`)}${T(cx + 17, 218, (k+1) + ". " + gn[k], `${F} font-size="10" fill="${eksik ? "#c22f12" : "#14201f"}" text-anchor="middle"`)}`; });
+  return S(360, 290, `<rect width="360" height="290" fill="#e3f2f0"/>${T(16, 36, "Başarı oranı: %" + fmt(v.oran), `${F} font-weight="800" font-size="18" fill="#0f766e"`)}${ic}
+   ${T(180, 254, "eksik_gunler = " + JSON.stringify(ek), `${M} font-size="13" fill="#c22f12" text-anchor="middle"`)}${T(180, 276, "Kırmızı bardaklar hedefin altında", `${F} font-size="12" fill="#5b6866" text-anchor="middle"`)}`);
+ },
+ anons({out}){
+  const l = out.slice(0, 5); const h = 70 + l.length * 64;
+  return S(360, h, `<rect width="360" height="${h}" fill="#fbe4ee"/><g transform="translate(20 20)"><path d="M0 14 h14 l22 -14 v44 l-22 -14 h-14z" fill="#b4235a"/><path d="M44 8 q10 14 0 28" stroke="#b4235a" stroke-width="3" fill="none"/></g>${T(80, 44, "selamla() " + l.length + " kez çağrıldı", `${M} font-size="13" fill="#14201f"`)}
+   ${l.map((s, k) => `<rect x="${30 + (k % 2) * 30}" y="${70 + k*64}" width="270" height="46" rx="14" fill="#fff" stroke="#b4235a"/><path d="M${50 + (k % 2) * 30} ${116 + k*64} l8 12 6 -12" fill="#fff" stroke="#b4235a"/>${T(46 + (k % 2) * 30, 99 + k*64, s, `${F} font-size="14" fill="#14201f"`)}`).join("")}`);
+ },
+ donustur({out}){
+  const sat = out.map(l => { const m = l.match(/(-?\d+(?:\.\d+)?)\D+(-?\d+(?:\.\d+)?)/); return m ? [num(m[1]), num(m[2])] : null; }).filter(Boolean);
+  let ic = "";
+  sat.forEach(([c, f], k) => { const y = 60 + k * 44; const w = Math.max(4, (c + 20) / 130 * 120);
+    ic += `<rect x="20" y="${y}" width="140" height="32" rx="8" fill="#dbe8f7"/><rect x="20" y="${y}" width="${w}" height="32" rx="8" fill="${c >= 30 ? "#ff5a36" : c <= 0 ? "#7fd1ff" : "#ffc83d"}"/>${T(150, y + 21, c + " °C", `${M} font-weight="700" font-size="14" fill="#14201f" text-anchor="end"`)}
+     <path d="M168 ${y+16} h22 m-8 -7 l8 7 -8 7" stroke="#b4235a" stroke-width="2.5" fill="none"/>${T(200, y + 21, f + " °F", `${M} font-weight="700" font-size="14" fill="#b4235a"`)}`; });
+  const h = 60 + sat.length * 44 + 40;
+  return S(360, h, `<rect width="360" height="${h}" fill="#fbe4ee"/>${T(20, 36, "fahrenhayta_cevir(c) → return c * 9 / 5 + 32", `${M} font-size="12" fill="#14201f"`)}${ic}${T(180, h - 14, "Fonksiyon " + sat.length + " kez çağrıldı, her seferinde değer döndürdü", `${F} font-size="12" fill="#5b6866" text-anchor="middle"`)}`);
+ },
+ taksi({v}){
+  const km = num(v.km), u = Math.round(Math.max(100, 40 + km * 25) * 100) / 100, min = 40 + km * 25 < 100;
+  return S(360, 290, `<rect width="360" height="290" fill="#fff4c2"/><rect y="200" width="360" height="90" fill="#5b6866"/>${[0,1,2,3,4,5].map(k => `<rect x="${k*64 + 10}" y="243" width="40" height="6" fill="#ffc83d"/>`).join("")}
+   <g transform="translate(40 120)"><path d="M10 80 V50 l30 -34 h130 l40 34 h40 v30z" fill="#ffc83d" stroke="#14201f" stroke-width="2"/><rect x="88" y="0" width="54" height="18" rx="4" fill="#14201f"/>${T(115, 13, "TAKSİ", `${F} font-weight="800" font-size="10" fill="#ffc83d" text-anchor="middle"`)}<path d="M50 50 l20 -26 h50 v26z M130 50 v-26 h34 l28 26z" fill="#bfe3e6"/><circle cx="60" cy="84" r="16" fill="#14201f"/><circle cx="200" cy="84" r="16" fill="#14201f"/></g>
+   <rect x="196" y="20" width="148" height="86" rx="10" fill="#14201f"/>${T(270, 44, km + " km", `${M} font-size="13" fill="#9fb0ad" text-anchor="middle"`)}${T(270, 80, u + " TL", `${M} font-weight="700" font-size="24" fill="#ff5a36" text-anchor="middle"`)}${T(270, 98, min ? "en az 100 TL kuralı!" : "40 + " + km + " x 25", `${F} font-size="10" fill="#ffc83d" text-anchor="middle"`)}
+   ${T(20, 40, "taksi_ucreti(" + km + ")", `${M} font-size="13" fill="#14201f"`)}${T(20, 62, "return " + u, `${M} font-size="13" fill="#b4235a"`)}`);
+ },
+ sifre({v}){
+  const s = String(v.sifre || ""), p = num(v.p);
+  const kur = [["En az 8 karakter (" + s.length + ")", s.length >= 8], ["Rakam içeriyor", /\d/.test(s)], ["Büyük harf içeriyor", s !== s.toLocaleLowerCase("tr")]];
+  const renk = p === 3 ? "#1f8a4c" : p === 2 ? "#c08a00" : "#c22f12";
+  return S(360, 290, `<rect width="360" height="290" fill="#fbe4ee"/><rect x="30" y="24" width="300" height="50" rx="12" fill="#fff" stroke="#d0d7d5"/>
+   <g transform="translate(46 36)"><rect x="0" y="10" width="20" height="16" rx="3" fill="${renk}"/><path d="M4 10 v-4 a6 6 0 0 1 12 0 v4" stroke="${renk}" stroke-width="3" fill="none"/></g>${T(80, 56, s.slice(0, 22), `${M} font-size="17" fill="#14201f"`)}
+   ${[0,1,2].map(k => `<rect x="${30 + k*102}" y="90" width="96" height="14" rx="7" fill="${k < p ? renk : "#e2d6dc"}"/>`).join("")}
+   ${T(180, 136, "Seviye: " + (p === 3 ? "Güçlü" : p === 2 ? "Orta" : "Zayıf") + " (" + p + "/3)", `${F} font-weight="800" font-size="18" fill="${renk}" text-anchor="middle"`)}
+   ${kur.map((k, i) => `<circle cx="52" cy="${172 + i*34}" r="12" fill="${k[1] ? "#1f8a4c" : "#c22f12"}"/><path d="${k[1] ? `M46 ${172 + i*34} l4 4 8 -8` : `M47 ${167 + i*34} l10 10 m0 -10 l-10 10`}" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>${T(74, 177 + i*34, k[0], `${F} font-size="14" fill="#14201f"`)}`).join("")}`);
+ },
+ siparis({v, out}){
+  const ek = out.filter(l => /^Eklendi/i.test(l)).map(l => { const m = l.match(/Eklendi:\s*(.+?)\s*-\s*(\d+)/); return m ? [m[1], m[2] + " TL"] : [l, ""]; });
+  const yok = out.filter(l => /^Menüde yok/i.test(l)).map(l => [l.replace(/^Menüde yok:\s*/i, "") + " (menüde yok)", "-"]);
+  return fisCiz("KANTİN SİPARİŞ FİŞİ", ek.concat(yok), [["Ara toplam", fmt(v.toplam) + " TL"], ["İndirim", fmt(v.indirim) + " TL", "#c22f12"], ["ÖDENECEK", fmt(num(v.toplam) - num(v.indirim)) + " TL", "#0b5d63"]], "#fbe4ee");
+ }
+};
+
+/* ============================================================
+   BAŞLAT
+   ============================================================ */
+window.addEventListener("pagehide", zamanKaydet);
+document.addEventListener("visibilitychange", () => { if(document.hidden){ zamanKaydet(); gonder(); } });
+if(user){ ilerlemeYukle(); haritaCiz(); ekran("#scrHarita"); }
+else ekran("#scrGiris");
+pythonBaslat();
+gonder();
+// Test ve öğretmen kontrolü için
+window.__PA = {ASAMALAR, asamaAc, kontrolEt, get pyHazir(){ return pyHazir; }, ta, editorGuncelle};
+}
+</script>
+</body>
+</html>
